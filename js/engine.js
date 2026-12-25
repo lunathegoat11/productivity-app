@@ -3,6 +3,8 @@ import { SUBJECTS, TIERS, MAJORS } from './content.js';
 
 export const XP_PER_LEVEL = 100;
 export const DAILY_GOAL = 2;
+export const MIN_AGE = 13;
+export const oldEnough = (age) => Number(age) >= MIN_AGE;
 
 const LESSONS = new Map();
 for (const s of SUBJECTS)

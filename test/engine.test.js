@@ -83,3 +83,7 @@ test('streak counts days, not lessons, and resets after a gap', () => {
   assert.equal(E.currentStreak(s, d(4)), 0);
   assert.equal(complete(s, 'bio-h2', d(5)).state.streak, 1);
 });
+
+test('the app is for ages 13 and over', () => {
+  assert.deepEqual([12, 13, '12', '40', ''].map(E.oldEnough), [false, true, false, true, false]);
+});

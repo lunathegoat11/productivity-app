@@ -1,6 +1,6 @@
 # Learn
 
-Short, game-like lessons in AI, coding, science, biology, physics and statistics, for grades 6–12 and college.
+Short, game-like lessons in AI, coding, science, biology, physics and statistics, for students aged 13 and over, from middle school to college.
 
 Learners give their age, school year and (in college) major. That sets the starting difficulty and the order of subjects. Lessons earn XP and stars, a daily streak counts days with at least one lesson, and missed questions come back before the lesson ends. The large button on the home screen reopens the lesson in progress, or the next one in the current subject.
 

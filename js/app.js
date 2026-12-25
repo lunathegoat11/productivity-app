@@ -35,7 +35,7 @@ function profileForm(p, onSave) {
   const schools = [6, 7, 8, 9, 10, 11, 12].map((g) => [String(g), `${g}th grade`]).concat([['college', 'College']]);
   const opts = (list, sel) => list.map(([v, t]) => `<option value="${esc(v)}" ${v === sel ? 'selected' : ''}>${esc(t)}</option>`).join('');
   $('#form').innerHTML = `
-    <label>How old are you?<input name="age" type="number" inputmode="numeric" min="9" max="99" required value="${p?.age ?? ''}"></label>
+    <label>How old are you?<input name="age" type="number" inputmode="numeric" min="1" max="99" required value="${p?.age ?? ''}"></label>
     <label>Where are you in school?<select name="school" required><option value="">Choose one</option>${opts(schools, p?.school)}</select></label>
     <label id="major" hidden>What is your major?<select name="major">${opts(Object.keys(MAJORS).map((m) => [m, m]), p?.major ?? 'Undecided')}</select></label>
     <button class="primary">Save</button>`;
@@ -44,15 +44,27 @@ function profileForm(p, onSave) {
   const sync = () => { $('#major').hidden = f.school.value !== 'college'; };
   f.age.addEventListener('input', () => {
     const age = Number(f.age.value);
-    if (!picked && age >= 9) { f.school.value = E.suggestSchool(age); sync(); }
+    if (!picked && E.oldEnough(age)) { f.school.value = E.suggestSchool(age); sync(); }
   });
   f.school.addEventListener('change', () => { picked = true; sync(); });
   f.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (!E.oldEnough(f.age.value)) return tooYoung();
     const school = f.school.value;
     onSave({ age: Number(f.age.value), school, major: school === 'college' ? f.major.value : null });
   });
   sync();
+}
+
+// The age question does not mention the limit, so it does not invite a false answer.
+// The flag lasts until the tab closes, which stops an instant retry. No age is saved.
+const BLOCKED = 'learn-blocked';
+function tooYoung() {
+  try { sessionStorage.setItem(BLOCKED, '1'); } catch { /* storage blocked */ }
+  show(`<h1>You can't use this app yet</h1><p class="soft">It is for people aged ${E.MIN_AGE} and over. We did not save your answer.</p>`);
+}
+function isBlocked() {
+  try { return sessionStorage.getItem(BLOCKED) === '1'; } catch { return false; }
 }
 
 function welcome() {
@@ -192,5 +204,7 @@ function settings() {
   });
 }
 
-state.profile ? home() : welcome();
+if (isBlocked() || (state.profile && !E.oldEnough(state.profile.age))) tooYoung();
+else if (state.profile) home();
+else welcome();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
