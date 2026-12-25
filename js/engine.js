@@ -3,9 +3,6 @@ import { SUBJECTS, TIERS, MAJORS } from './content.js';
 
 export const XP_PER_LEVEL = 100;
 export const DAILY_GOAL = 2;
-export const BREAK_MIN_AGE = 13; // TikTok and Instagram both require 13
-export const BREAK_PER_LESSON = 5; // minutes earned
-export const BREAK_MAX = 10; // minutes per break
 
 const LESSONS = new Map();
 for (const s of SUBJECTS)
@@ -17,7 +14,6 @@ export const lessonCount = () => LESSONS.size;
 
 export const newState = () => ({
   v: 1, profile: null, subject: null, done: {}, xp: 0, streak: 0, lastDay: null, today: 0, session: null,
-  breakBank: 0, breakEnds: null,
 });
 
 // school is '6'..'12' or 'college'
@@ -113,22 +109,6 @@ export function finishSession(state, now = new Date()) {
     streak: state.lastDay === t ? state.streak : currentStreak(state, now) + 1,
     today: doneToday(state, now) + 1,
     lastDay: t,
-    breakBank: state.breakBank + (canBreak(state) ? BREAK_PER_LESSON : 0),
   };
   return { state: next, stars, earned, leveledUp: level(next.xp) > level(state.xp) };
 }
-
-// Breaks: finished lessons earn minutes, which are spent on a timed break.
-export const canBreak = (state) => state.profile?.age >= BREAK_MIN_AGE;
-export const breakLeft = (state, now = Date.now()) => Math.max(0, (state.breakEnds ?? 0) - now);
-
-export function startBreak(state, now = Date.now()) {
-  const minutes = Math.min(state.breakBank, BREAK_MAX);
-  if (!canBreak(state) || minutes === 0 || state.breakEnds) return state;
-  return { ...state, breakBank: state.breakBank - minutes, breakEnds: now + minutes * 60000 };
-}
-
-// Ending early gives back the whole minutes that were left.
-export const endBreak = (state, now = Date.now()) => ({
-  ...state, breakBank: state.breakBank + Math.floor(breakLeft(state, now) / 60000), breakEnds: null,
-});

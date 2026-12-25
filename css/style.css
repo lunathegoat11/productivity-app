@@ -71,10 +71,6 @@ label input, label select { margin-top: 6px; font-weight: 400; }
 .feedback.ok { border-color: var(--good); } .feedback.no { border-color: var(--bad); }
 .feedback b { display: block; } .ok b { color: var(--good); } .no b { color: var(--bad); }
 .actions { margin-top: 24px; }
-a.subject { color: inherit; text-decoration: none; }
-[hidden] { display: none !important; }
-.clock { font-size: 3.5rem; font-weight: 800; text-align: center; margin: 24px 0; font-variant-numeric: tabular-nums; }
-#return { margin-top: 20px; }
 .done { padding-top: 12vh; text-align: center; }
 .done .stars { font-size: 3.5rem; color: var(--stats); }
 .done .xp { font-size: 1.4rem; font-weight: 700; }

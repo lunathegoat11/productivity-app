@@ -83,19 +83,3 @@ test('streak counts days, not lessons, and resets after a gap', () => {
   assert.equal(E.currentStreak(s, d(4)), 0);
   assert.equal(complete(s, 'bio-h2', d(5)).state.streak, 1);
 });
-
-test('breaks are earned, capped, 13+ only, and refund unused minutes', () => {
-  let s = learner({ age: 13 });
-  assert.equal(E.startBreak(s, 0), s);
-  for (const id of ['ai-h1', 'ai-h2', 'bio-h1']) s = complete(s, id).state;
-  assert.equal(s.breakBank, 15);
-  s = E.startBreak(s, 1000);
-  assert.equal(s.breakBank, 5);
-  assert.equal(E.breakLeft(s, 1000), 600000);
-  assert.equal(E.startBreak(s, 2000), s);
-  assert.equal(E.endBreak(s, 1000 + 150000).breakBank, 12);
-  assert.equal(E.endBreak(s, 9e9).breakBank, 5);
-  const young = complete(learner({ age: 12, school: '7' }), 'ai-m1').state;
-  assert.equal(young.breakBank, 0);
-  assert.equal(E.startBreak({ ...young, breakBank: 5 }, 0).breakEnds, null);
-});
