@@ -3,6 +3,7 @@ import { SUBJECTS } from './content.js';
 import * as E from './engine.js';
 import { questionFor } from './challenge.js';
 import { createFeed } from './feed.js';
+import { icon } from './icons.js';
 
 const AHEAD = 2; // cards ready below the one on screen
 const number = (x) => (Math.abs(x) < 1e-9 ? 0 : x).toLocaleString('en', { maximumFractionDigits: 2 });
@@ -12,22 +13,20 @@ export function createFeedView({ show, $, esc, rich, getState, save, home }) {
     const feed = createFeed(getState, { subject });
     let answered = 0;
     let right = 0;
-    show(`<div class="feedtop"><button class="iconbtn" id="close" aria-label="Close feed">✕</button>
-        <select id="pick" aria-label="Subject"><option value="">All subjects</option>${SUBJECTS.map((s) => `<option value="${s.id}" ${s.id === subject ? 'selected' : ''}>${s.name}</option>`).join('')}</select>
-        <span class="xpnow" id="xp"></span></div>
-      <div class="feed" id="feed" tabindex="0" aria-label="Swipe feed"></div>`);
-    const box = $('#feed');
+    show(`<div class="feedtop"><select id="pick" aria-label="Subject"><option value="">All subjects</option>${SUBJECTS.map((s) => `<option value="${s.id}" ${s.id === subject ? 'selected' : ''}>${s.name}</option>`).join('')}</select>
+        <span class="keys" aria-hidden="true"><kbd>↓</kbd> next <kbd>1</kbd> to <kbd>4</kbd> answer</span><span class="xpnow" id="xp"></span></div>
+      <div class="feed" tabindex="0" aria-label="Swipe feed"></div>`, { tab: 'feed', layout: 'full' });
+    const box = $('.feed');
     const showXp = () => { $('#xp').textContent = `${getState().xp} XP`; };
     showXp();
-    const close = () => { watcher.disconnect(); home(); };
-    $('#close').addEventListener('click', close);
     $('#pick').addEventListener('change', (e) => { watcher.disconnect(); open(e.target.value || null); });
 
     const watcher = new IntersectionObserver((entries) => {
       for (const { isIntersecting, target } of entries) {
         if (!isIntersecting) continue;
-        target.onSeen?.();
         const cards = [...box.children];
+        for (const c of cards) c.classList.toggle('now', c === target);
+        target.onSeen?.();
         for (let left = cards.length - 1 - cards.indexOf(target); left < AHEAD; left++) add();
       }
     }, { root: box, threshold: 0.5 });
@@ -37,21 +36,25 @@ export function createFeedView({ show, $, esc, rich, getState, save, home }) {
       const el = document.createElement('section');
       el.className = `feedcard ${item.type}`;
       draw[item.type](el, item);
-      el.insertAdjacentHTML('beforeend', '<button class="link nextcard">Next ↓</button>');
-      el.querySelector('.nextcard').addEventListener('click', () => el.nextElementSibling?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+      el.insertAdjacentHTML('beforeend', `<button class="link nextcard">Next ${icon('down')}</button>`);
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const move = (by) => (by > 0 ? el.nextElementSibling : el.previousElementSibling)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+      el.querySelector('.nextcard').addEventListener('click', () => move(1));
+      el.addEventListener('move', (e) => move(e.detail));
       box.append(el);
       watcher.observe(el);
     }
 
     function heading(el, subjectId, text) {
       el.style.setProperty('--c', `var(--${subjectId})`);
+      el.style.setProperty('--tint', `var(--${subjectId}-tint)`);
       return `<p class="tag"><b>${SUBJECTS.find((s) => s.id === subjectId).name}</b> ${esc(text)}</p>`;
     }
 
     const draw = {
       fact(el, { lesson: id, index }) {
         const lesson = E.getLesson(id);
-        el.innerHTML = `${heading(el, lesson.subject, lesson.title)}<div class="card">${rich(lesson.cards[index])}</div>`;
+        el.innerHTML = `${heading(el, lesson.subject, lesson.title)}<div class="card read">${rich(lesson.cards[index])}</div>`;
         if (index === lesson.cards.length - 1) el.onSeen = () => { if (!getState().met[id]) save(E.meet(getState(), id)); };
       },
 
@@ -70,6 +73,7 @@ export function createFeedView({ show, $, esc, rich, getState, save, home }) {
             else if (b.textContent === answer) b.classList.add('wrong');
           });
           el.querySelector('[role=status]').innerHTML = `<div class="feedback ${ok ? 'ok' : 'no'}"><b>${ok ? 'Correct' : `The answer is ${esc(correct)}`}</b>${rich(q[3])}</div>`;
+          navigator.vibrate?.(ok ? 10 : [10, 60, 10]);
           answered++;
           if (ok) right++; else feed.missed(key);
           save(E.feedAnswer(getState(), key, ok));
@@ -115,7 +119,7 @@ export function createFeedView({ show, $, esc, rich, getState, save, home }) {
       stop(el) {
         el.innerHTML = '<h1>Good place to stop</h1><p class="tally"></p><p class="soft">What you missed will come back tomorrow, which is when practice helps most.</p><button class="primary">Done for now</button>';
         el.onSeen = () => { el.querySelector('.tally').textContent = `You answered ${answered} ${answered === 1 ? 'question' : 'questions'} and got ${right} right.`; };
-        el.querySelector('.primary').addEventListener('click', close);
+        el.querySelector('.primary').addEventListener('click', home);
       },
     };
 

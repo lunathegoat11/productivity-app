@@ -1,4 +1,7 @@
+import { createHash, randomBytes } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
+
+const hash = (token) => createHash('sha256').update(token).digest('hex');
 
 export function openDb(path) {
   const db = new DatabaseSync(path);
@@ -39,7 +42,43 @@ export function openDb(path) {
       user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       blocked INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, PRIMARY KEY (user_id, blocked));
   `);
+  // Version 1: several devices per account, Google sign-in and synced progress.
+  // users.token is no longer read. It stays because old rows need it.
+  if (db.prepare('PRAGMA user_version').get().user_version < 1) {
+    db.exec(`
+      BEGIN;
+      CREATE TABLE sessions (
+        token TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, created INTEGER NOT NULL);
+      INSERT INTO sessions SELECT token, id, created FROM users;
+      ALTER TABLE users ADD COLUMN google TEXT;
+      CREATE UNIQUE INDEX users_google ON users (google);
+      CREATE TABLE progress (
+        user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, data TEXT NOT NULL);
+      PRAGMA user_version = 1;
+      COMMIT;
+    `);
+  }
   return db;
+}
+
+export function newSession(db, userId, now) {
+  const token = randomBytes(32).toString('base64url');
+  db.prepare('INSERT INTO sessions VALUES (?, ?, ?)').run(hash(token), userId, now);
+  return token;
+}
+export const endSession = (db, token) => db.prepare('DELETE FROM sessions WHERE token = ?').run(hash(token));
+export const userForToken = (db, token) =>
+  db.prepare('SELECT u.id, u.name, u.banned, u.google FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?').get(hash(token));
+
+// Moves everything from one account into another, then deletes the first.
+// Where both have a row for the same thing, the account that stays wins.
+export function mergeUsers(db, from, to) {
+  for (const [table, column] of [['groups', 'owner'], ['members', 'user_id'], ['attempts', 'user_id'], ['comments', 'user_id'],
+    ['votes', 'user_id'], ['reports', 'user_id'], ['blocks', 'user_id'], ['blocks', 'blocked'], ['sessions', 'user_id'], ['progress', 'user_id']])
+    db.prepare(`UPDATE OR IGNORE ${table} SET ${column} = ? WHERE ${column} = ?`).run(to, from);
+  db.prepare('DELETE FROM blocks WHERE user_id = blocked').run();
+  db.prepare("UPDATE users SET name = (SELECT name FROM users WHERE id = ?) WHERE id = ? AND name = ''").run(from, to);
+  db.prepare('DELETE FROM users WHERE id = ?').run(from);
 }
 
 // Take someone out of a group. The longest-standing member inherits it; an empty group is deleted.

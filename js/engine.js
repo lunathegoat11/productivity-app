@@ -144,3 +144,45 @@ export function feedAnswer(state, key, correct, now = new Date()) {
 export const meet = (state, id) => ({ ...state, met: { ...state.met, [id]: 1 } });
 export const exploreDone = (state, id) =>
   state.tried[id] ? state : { ...state, tried: { ...state.tried, [id]: 1 }, xp: state.xp + 3 };
+
+// Progress that follows a signed-in learner between devices. Age and school are not part of it.
+const SYNCED = ['done', 'review', 'met', 'tried', 'xp', 'streak', 'lastDay', 'today', 'feedDay', 'feedCount'];
+export const progressOf = (state) => Object.fromEntries(SYNCED.map((k) => [k, state[k]]));
+
+// Accepts anything and returns well-formed progress.
+export function cleanProgress(raw) {
+  const p = raw && typeof raw === 'object' ? raw : {};
+  const count = (x) => (Number.isSafeInteger(x) && x >= 0 ? x : 0);
+  const date = (x) => (/^\d{4}-\d\d-\d\d$/.test(x) ? x : null);
+  const entries = (o, keep) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).slice(0, 2000)
+    .filter(([k, v]) => /^[\w:-]{1,40}$/.test(k) && k !== '__proto__' && keep(v)));
+  return {
+    done: entries(p.done, (v) => [1, 2, 3].includes(v)),
+    review: entries(p.review, (v) => v && Number.isInteger(v.due) && REVIEW_DAYS[v.box] !== undefined),
+    met: entries(p.met, (v) => v === 1),
+    tried: entries(p.tried, (v) => v === 1),
+    xp: count(p.xp), streak: count(p.streak), lastDay: date(p.lastDay), today: count(p.today), feedDay: date(p.feedDay), feedCount: count(p.feedCount),
+  };
+}
+
+// Combines two devices. XP takes the higher total, because the overlap between devices is unknown.
+export function mergeProgress(a, b) {
+  const answered = (r) => r.due - REVIEW_DAYS[r.box];
+  const later = (x, y) => (answered(x) !== answered(y) ? answered(x) > answered(y) : x.box < y.box) ? x : y;
+  const join = (x, y, pick) => {
+    const out = { ...x };
+    for (const [k, v] of Object.entries(y)) out[k] = k in x ? pick(x[k], v) : v;
+    return out;
+  };
+  // Dates are YYYY-MM-DD, so text order is time order.
+  const latest = (day, ...fields) => {
+    const [x, y] = [a[day] ?? '', b[day] ?? ''];
+    if (x !== y) { const from = x > y ? a : b; return Object.fromEntries([day, ...fields].map((f) => [f, from[f]])); }
+    return { [day]: a[day], ...Object.fromEntries(fields.map((f) => [f, Math.max(a[f], b[f])])) };
+  };
+  return {
+    done: join(a.done, b.done, Math.max), review: join(a.review, b.review, later),
+    met: { ...a.met, ...b.met }, tried: { ...a.tried, ...b.tried }, xp: Math.max(a.xp, b.xp),
+    ...latest('lastDay', 'streak', 'today'), ...latest('feedDay', 'feedCount'),
+  };
+}

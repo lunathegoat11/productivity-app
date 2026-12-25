@@ -1,7 +1,8 @@
 import { createHash, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 import { TIERS } from '../js/content.js';
 import { CHALLENGE_SIZE, challengeKeys, grade, weekId } from '../js/challenge.js';
-import { leaveAllGroups, leaveGroup } from './db.js';
+import { cleanProgress, mergeProgress } from '../js/engine.js';
+import { endSession, leaveAllGroups, leaveGroup, newSession, userForToken } from './db.js';
 import { problemWith } from './filter.js';
 import { moderate } from './moderate.js';
 
@@ -40,6 +41,8 @@ export function createApi(db, { now = Date.now, adminPassword } = {}) {
     if (!h || h.until < t) hits.set(key, h = { n: 0, until: t + minutes * 60000 });
     if (++h.n > max) refuse(429, 'Too many tries. Wait a few minutes.');
   }
+
+  const needName = (user) => { if (!user.name) refuse(403, 'Choose a nickname first.'); };
 
   function newCode() {
     for (;;) {
@@ -126,20 +129,35 @@ export function createApi(db, { now = Date.now, adminPassword } = {}) {
       limit(`signup ${ip}`, 20, 60);
       if (body.over13 !== true) refuse(403, 'The community is for people aged 13 and over.');
       const name = cleanText(body.name, 20, 'A nickname');
-      const token = randomBytes(32).toString('base64url');
-      run('INSERT INTO users (name, token, created) VALUES (?, ?, ?)', name, hash(token), now());
-      return { token, name };
+      const id = Number(run('INSERT INTO users (name, token, created) VALUES (?, ?, ?)', name, randomBytes(32).toString('base64url'), now()).lastInsertRowid);
+      return { token: newSession(db, id, now()), name };
     },
     'GET /me': ({ user }) => ({
       name: user.name,
+      google: Boolean(user.google),
       groups: all('SELECT g.id, g.name, g.tier FROM groups g JOIN members m ON m.group_id = g.id WHERE m.user_id = ? ORDER BY m.joined', user.id),
     }),
+    // Someone who signed in with Google has no nickname until they join the community.
+    'POST /me/name': ({ user, body }) => {
+      limit(`name ${user.id}`, 5, 60);
+      run('UPDATE users SET name = ? WHERE id = ?', cleanText(body.name, 20, 'A nickname'), user.id);
+      return {};
+    },
+    'POST /logout': ({ token }) => { endSession(db, token); return {}; },
+    'POST /progress': ({ user, body }) => {
+      if (!user.google) refuse(403, 'Sign in with Google to sync progress.');
+      const saved = get('SELECT data FROM progress WHERE user_id = ?', user.id);
+      const merged = mergeProgress(cleanProgress(saved && JSON.parse(saved.data)), cleanProgress(body.progress));
+      run('INSERT OR REPLACE INTO progress VALUES (?, ?)', user.id, JSON.stringify(merged));
+      return { progress: merged };
+    },
     'DELETE /me': ({ user }) => {
       leaveAllGroups(db, user.id);
       run('DELETE FROM users WHERE id = ?', user.id);
       return {};
     },
     'POST /groups': ({ user, body }) => {
+      needName(user);
       limit(`create ${user.id}`, 10, 60);
       const name = cleanText(body.name, 30, 'A group name');
       if (!TIERS.includes(body.tier)) refuse(400, 'Choose a level.');
@@ -149,6 +167,7 @@ export function createApi(db, { now = Date.now, adminPassword } = {}) {
       return { id };
     },
     'POST /groups/join': ({ user, body }) => {
+      needName(user);
       limit(`join ${user.id}`, 10, 10);
       const g = get('SELECT * FROM groups WHERE code = ?', String(body.code ?? '').trim().toUpperCase()) ?? refuse(404, 'No group has that code.');
       if (get('SELECT 1 FROM members WHERE group_id = ? AND user_id = ?', g.id, user.id)) return { id: g.id };
@@ -240,9 +259,9 @@ export function createApi(db, { now = Date.now, adminPassword } = {}) {
     if (isAdmin) {
       if (!token || !(adminSessions.get(hash(token)) > now())) refuse(401, 'Sign in again.');
     } else if (!['POST /signup', 'POST /admin/login'].includes(route)) {
-      user = token && get('SELECT id, name, banned FROM users WHERE token = ?', hash(token));
+      user = token && userForToken(db, token);
       if (!user) refuse(401, 'Join the community first.');
-      if (user.banned && route !== 'DELETE /me') refuse(403, 'This account has been suspended.');
+      if (user.banned && !['DELETE /me', 'POST /logout'].includes(route)) refuse(403, 'This account has been suspended.');
     }
     db.exec('BEGIN IMMEDIATE');
     try {

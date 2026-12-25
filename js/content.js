@@ -13,7 +13,7 @@ const l = (id, title, cards, questions) => ({ id, title, cards, questions });
 
 export const SUBJECTS = [
   {
-    id: 'ai', name: 'AI', icon: '◉',
+    id: 'ai', name: 'AI',
     tiers: {
       middle: [
         l('ai-m1', 'Learning from examples', [
@@ -72,7 +72,7 @@ export const SUBJECTS = [
     },
   },
   {
-    id: 'coding', name: 'Coding', icon: '{ }',
+    id: 'coding', name: 'Coding',
     tiers: {
       middle: [
         l('code-m1', 'Variables', [
@@ -131,7 +131,7 @@ export const SUBJECTS = [
     },
   },
   {
-    id: 'science', name: 'Science', icon: '⚗',
+    id: 'science', name: 'Science',
     tiers: {
       middle: [
         l('sci-m1', 'Fair tests', [
@@ -190,7 +190,7 @@ export const SUBJECTS = [
     },
   },
   {
-    id: 'bio', name: 'Biology', icon: '❋',
+    id: 'bio', name: 'Biology',
     tiers: {
       middle: [
         l('bio-m1', 'Cells', [
@@ -249,7 +249,7 @@ export const SUBJECTS = [
     },
   },
   {
-    id: 'physics', name: 'Physics', icon: '⟿',
+    id: 'physics', name: 'Physics',
     tiers: {
       middle: [
         l('phy-m1', 'Speed', [
@@ -308,7 +308,7 @@ export const SUBJECTS = [
     },
   },
   {
-    id: 'stats', name: 'Statistics', icon: '▥',
+    id: 'stats', name: 'Statistics',
     tiers: {
       middle: [
         l('stat-m1', 'Mean and median', [
