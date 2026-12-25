@@ -1,5 +1,6 @@
 import { SUBJECTS, TIERS, TIER_NAMES, MAJORS } from './content.js';
 import * as E from './engine.js';
+import { createCommunity, deleteAccount, hasAccount } from './community.js';
 
 const KEY = 'learn-state';
 const app = document.getElementById('app');
@@ -90,6 +91,7 @@ function home() {
       ? `<button class="continue"><span class="go">${verb}</span><span class="what">${esc(subjectOf(lesson.subject).name)}: ${esc(lesson.title)}</span></button>`
       : '<h1>You finished every lesson</h1><p class="soft">Replay any of them below to earn three stars.</p>'}
     <p class="goal">${n >= E.DAILY_GOAL ? "Today's goal is done." : `${n} of ${E.DAILY_GOAL} lessons done today`}</p>
+    <button class="lesson" id="community"><span><b>Community</b><br><span class="soft">Weekly challenge with your group</span></span><span aria-hidden="true">→</span></button>
     <h2>Subjects</h2>
     <div class="subjects">${E.subjectOrder(state.profile).map((sid) => {
       const s = subjectOf(sid);
@@ -99,6 +101,7 @@ function home() {
   on('.continue', () => play(id));
   on('.subject', (el) => subject(el.dataset.id));
   on('#settings', settings);
+  on('#community', community);
 }
 
 function subject(sid) {
@@ -140,10 +143,10 @@ function step() {
   question(q);
 }
 
-function question(q) {
-  const next = $('#next');
+// Draws the answer control into #answer, keeps `next` disabled until there is an
+// answer, and returns a function that reads it.
+function answerInput(q, next) {
   let answer = '';
-  let result = null;
   next.disabled = true;
   if (q[0] === 'm') {
     const options = q[2].map((o) => [Math.random(), o]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
@@ -160,9 +163,16 @@ function question(q) {
     input.addEventListener('input', () => { answer = input.value; next.disabled = !answer.trim(); });
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !next.disabled) { e.preventDefault(); next.click(); } });
   }
+  return () => answer;
+}
+
+function question(q) {
+  const next = $('#next');
+  const answer = answerInput(q, next);
+  let result = null;
   next.addEventListener('click', () => {
     if (result !== null) return step();
-    result = E.checkAnswer(q, answer);
+    result = E.checkAnswer(q, answer());
     const right = q[0] === 'm' ? q[2][0] : q[2];
     app.querySelectorAll('.option, #num').forEach((el) => {
       el.disabled = true;
@@ -195,14 +205,24 @@ function settings() {
   show(`<div class="top"><button class="iconbtn" id="back" aria-label="Back">←</button></div>
     <h1>Settings</h1><form id="form"></form>
     <h2>Your data</h2>
-    <p class="soft">Your age, school and progress are stored only on this device. Nothing is sent anywhere.</p>
+    <p class="soft">Your age, school and lesson progress are stored only on this device. If you join the community, your nickname, groups, challenge answers and comments are stored on our server.</p>
+    ${hasAccount() ? '<p><button class="link danger" id="leave-community">Delete my community account</button></p>' : ''}
     <button class="link danger" id="reset">Erase everything and start over</button>`);
   profileForm(state.profile, (profile) => { save({ ...state, profile }); home(); });
   on('#back', home);
-  on('#reset', () => {
-    if (confirm('Erase your profile and all progress on this device?')) { save(E.newState()); welcome(); }
+  on('#leave-community', async () => {
+    if (!confirm('Delete your community account, scores and comments?')) return;
+    try { await deleteAccount(); settings(); } catch (e) { alert(e.message); }
+  });
+  on('#reset', async () => {
+    if (!confirm(`Erase your profile and all progress on this device?${hasAccount() ? ' Your community account will be deleted too.' : ''}`)) return;
+    try { await deleteAccount(); } catch (e) { return alert(`Nothing was erased. ${e.message}`); }
+    save(E.newState());
+    welcome();
   });
 }
+
+const community = createCommunity({ show, on, $, esc, rich, answerInput, profile: () => state.profile, home });
 
 if (isBlocked() || (state.profile && !E.oldEnough(state.profile.age))) tooYoung();
 else if (state.profile) home();

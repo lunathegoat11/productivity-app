@@ -18,7 +18,7 @@ h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; 
 h2 { font-size: 1.1rem; margin: 32px 0 12px; }
 p { margin: 0 0 12px; }
 .soft { color: var(--soft); }
-button, input, select { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; min-height: 44px; touch-action: manipulation; }
 :focus-visible { outline: 3px solid var(--coding); outline-offset: 2px; }
 
@@ -64,13 +64,24 @@ code.block { display: block; white-space: pre; overflow-x: auto; padding: 12px 1
 .option.right { border-color: var(--good); }
 .option.wrong { border-color: var(--bad); }
 .option:disabled { cursor: default; }
-input, select { width: 100%; min-height: 50px; padding: 10px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); }
+input, select, textarea { width: 100%; min-height: 50px; padding: 10px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); }
 label { display: block; font-weight: 700; margin: 20px 0; }
-label input, label select { margin-top: 6px; font-weight: 400; }
+label input, label select, label textarea { margin-top: 6px; font-weight: 400; }
 .feedback { margin: 18px 0; padding-left: 14px; border-left: 4px solid; }
 .feedback.ok { border-color: var(--good); } .feedback.no { border-color: var(--bad); }
 .feedback b { display: block; } .ok b { color: var(--good); } .no b { color: var(--bad); }
 .actions { margin-top: 24px; }
+.goal + .lesson { margin-top: 16px; }
+.good { color: var(--good); }
+.invite { color: var(--ink); font-size: 1.2rem; letter-spacing: 2px; user-select: all; }
+.board { list-style: none; margin: 0; padding: 0; }
+.board li { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.rank { width: 24px; color: var(--soft); }
+.who { flex: 1; overflow-wrap: anywhere; }
+.comment { padding: 14px 0 6px; border-bottom: 1px solid var(--line); }
+.comment p { margin: 4px 0; overflow-wrap: anywhere; white-space: pre-line; }
+.comment .link { margin-right: 14px; font-size: .9rem; }
+.comment .link:disabled { text-decoration: none; cursor: default; }
 .done { padding-top: 12vh; text-align: center; }
 .done .stars { font-size: 3.5rem; color: var(--stats); }
 .done .xp { font-size: 1.4rem; font-weight: 700; }
