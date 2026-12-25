@@ -30,7 +30,7 @@ Settings are environment variables: `PORT`, `DB_PATH` (default `data/learn.db`; 
 
 ## Layout
 
-- `js/content.js`: lessons and majors. Add lessons here; the format is described at the top.
+- `js/content.js` and `js/content-2.js`: lessons and majors. Add lessons here; the format is described at the top.
 - `js/engine.js`: progress, XP, streaks and lesson order, with no DOM code.
 - `js/app.js`: screens. `js/community.js`: community screens. `admin.html` and `js/admin.js`: report review.
 - `js/challenge.js`: picks and grades the weekly questions. The server saves each week's pick, so adding lessons is safe at any time. Do not delete or renumber questions.

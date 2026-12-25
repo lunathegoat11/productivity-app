@@ -4,6 +4,8 @@
 //   ['n', prompt, number, why]                  type a number
 // Backticks mark code. Keep ids stable: saved progress refers to them.
 
+import { MORE } from './content-2.js';
+
 export const TIERS = ['middle', 'high', 'college'];
 export const TIER_NAMES = { middle: 'Grades 6–8', high: 'Grades 9–12', college: 'College' };
 
@@ -365,6 +367,8 @@ export const SUBJECTS = [
     },
   },
 ];
+
+for (const s of SUBJECTS) for (const tier of TIERS) s.tiers[tier].push(...MORE[s.id][tier]);
 
 // Subjects suggested first for each major.
 export const MAJORS = {

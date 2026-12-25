@@ -87,3 +87,10 @@ test('streak counts days, not lessons, and resets after a gap', () => {
 test('the app is for ages 13 and over', () => {
   assert.deepEqual([12, 13, '12', '40', ''].map(E.oldEnough), [false, true, false, true, false]);
 });
+
+test('every script the app loads is in the offline list', async () => {
+  const { readFile, readdir } = await import('node:fs/promises');
+  const root = new URL('../', import.meta.url);
+  const sw = await readFile(new URL('sw.js', root), 'utf8');
+  for (const f of await readdir(new URL('js/', root))) if (f !== 'admin.js') assert.ok(sw.includes(`'js/${f}'`), f);
+});
