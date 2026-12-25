@@ -1,12 +1,15 @@
-import { createHash, randomBytes, randomInt } from 'node:crypto';
+import { createHash, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 import { TIERS } from '../js/content.js';
 import { CHALLENGE_SIZE, challengeKeys, grade, weekId } from '../js/challenge.js';
 import { leaveAllGroups, leaveGroup } from './db.js';
 import { problemWith } from './filter.js';
+import { moderate } from './moderate.js';
 
 const MAX_MEMBERS = 20;
 const MAX_GROUPS = 5;
 const REPORTS_TO_HIDE = 2;
+const ADMIN_PASSWORD_MIN = 12;
+const ADMIN_HOURS = 12;
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
 export class Refusal extends Error {
@@ -24,7 +27,7 @@ function cleanText(value, max, what) {
   return text;
 }
 
-export function createApi(db, { now = Date.now } = {}) {
+export function createApi(db, { now = Date.now, adminPassword } = {}) {
   const get = (sql, ...a) => db.prepare(sql).get(...a);
   const all = (sql, ...a) => db.prepare(sql).all(...a);
   const run = (sql, ...a) => db.prepare(sql).run(...a);
@@ -83,7 +86,32 @@ export function createApi(db, { now = Date.now } = {}) {
     return { g, week };
   }
 
+  // Admin sessions live in memory, so a restart signs everyone out.
+  const adminOn = (adminPassword?.length ?? 0) >= ADMIN_PASSWORD_MIN;
+  const adminSessions = new Map();
+  const adminView = () => ({ reports: moderate(db, 'list'), banned: moderate(db, 'banned') });
+
+  const adminRoutes = {
+    'GET /admin/reports': () => adminView(),
+    'POST /admin/act': ({ body }) => {
+      if (!['keep', 'remove', 'ban', 'unban'].includes(body.action) || !Number.isInteger(body.id)) refuse(400, 'Bad request.');
+      moderate(db, body.action, body.id);
+      return adminView();
+    },
+    'POST /admin/logout': ({ token }) => { adminSessions.delete(hash(token)); return {}; },
+  };
+
   const routes = {
+    'POST /admin/login': ({ body, ip }) => {
+      if (!adminOn) refuse(503, `Admin is off. Set ADMIN_PASSWORD (${ADMIN_PASSWORD_MIN} characters or more) on the server.`);
+      limit(`admin ${ip}`, 10, 15);
+      limit('admin', 100, 15); // across all addresses
+      if (!timingSafeEqual(Buffer.from(hash(String(body.password ?? ''))), Buffer.from(hash(adminPassword)))) refuse(401, 'Wrong password.');
+      for (const [k, until] of adminSessions) if (until < now()) adminSessions.delete(k);
+      const token = randomBytes(32).toString('base64url');
+      adminSessions.set(hash(token), now() + ADMIN_HOURS * 3600000);
+      return { token };
+    },
     'POST /signup': ({ body, ip }) => {
       limit(`signup ${ip}`, 20, 60);
       if (body.over13 !== true) refuse(403, 'The community is for people aged 13 and over.');
@@ -196,16 +224,19 @@ export function createApi(db, { now = Date.now } = {}) {
     // Only the second segment can be an id: /groups/12/leave
     if (/^\d+$/.test(parts[2] ?? '')) { id = parts[2]; parts[2] = ':id'; }
     const route = `${method} ${parts.join('/')}`;
-    if (!Object.hasOwn(routes, route)) refuse(404, 'Not found.');
+    const isAdmin = Object.hasOwn(adminRoutes, route);
+    if (!isAdmin && !Object.hasOwn(routes, route)) refuse(404, 'Not found.');
     let user = null;
-    if (route !== 'POST /signup') {
+    if (isAdmin) {
+      if (!token || !(adminSessions.get(hash(token)) > now())) refuse(401, 'Sign in again.');
+    } else if (!['POST /signup', 'POST /admin/login'].includes(route)) {
       user = token && get('SELECT id, name, banned FROM users WHERE token = ?', hash(token));
       if (!user) refuse(401, 'Join the community first.');
       if (user.banned && route !== 'DELETE /me') refuse(403, 'This account has been suspended.');
     }
     db.exec('BEGIN IMMEDIATE');
     try {
-      const out = routes[route]({ user, id, query, body, ip });
+      const out = (isAdmin ? adminRoutes : routes)[route]({ user, id, query, body, ip, token });
       db.exec('COMMIT');
       return out;
     } catch (e) {

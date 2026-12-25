@@ -6,10 +6,10 @@ import { moderate } from '../server/moderate.js';
 import { problemWith } from '../server/filter.js';
 import { challengeKeys, questionFor, weekId } from '../js/challenge.js';
 
-async function setup(t) {
+async function setup(t, options = {}) {
   const db = openDb(':memory:');
   const clock = { now: Date.UTC(2026, 11, 24) };
-  const server = createApp(db, { now: () => clock.now });
+  const server = createApp(db, { now: () => clock.now, ...options });
   await new Promise((r) => server.listen(0, r));
   t.after(() => server.close());
   const base = `http://localhost:${server.address().port}`;
@@ -121,4 +121,42 @@ test('removing a member changes the code; deleting an account passes the group o
   assert.equal((await cy('GET', `/groups/${id}`)).isOwner, true);
   await cy('POST', `/groups/${id}/leave`, {});
   assert.equal(db.prepare('SELECT count(*) n FROM groups').get().n, 0);
+});
+
+test('admin: needs the password, reviews reports, expires', async (t) => {
+  const adminPassword = 'correct horse battery';
+  const { db, clock, call, join } = await setup(t, { adminPassword });
+  const ann = await join('Ann'), bo = await join('Bo');
+  const { id } = await ann('POST', '/groups', { name: 'Owls', tier: 'high' });
+  const { code, week, questions: [question] } = await ann('GET', `/groups/${id}`);
+  await bo('POST', '/groups/join', { code });
+  for (const p of [ann, bo]) await p('POST', `/groups/${id}/attempt`, { week, answers: right('high', week) });
+  await bo('POST', `/groups/${id}/comments`, { question, body: 'mean words' });
+  const [c] = (await ann('GET', `/groups/${id}/comments?q=${question}`)).comments;
+  await ann('POST', `/comments/${c.id}/report`, {});
+
+  assert.equal((await call('', 'GET', '/admin/reports')).status, 401);
+  assert.equal((await ann('GET', '/admin/reports')).status, 401);
+  assert.equal((await ann('POST', '/admin/act', { action: 'ban', id: c.userId })).status, 401);
+  assert.equal((await call('', 'POST', '/admin/login', { password: 'wrong' })).status, 401);
+  const { token } = await call('', 'POST', '/admin/login', { password: adminPassword });
+  const admin = (method, path, body) => call(token, method, `/admin${path}`, body);
+  assert.deepEqual((await admin('GET', '/reports')).reports.map((r) => [r.name, r.group_name, r.body]), [['Bo', 'Owls', 'mean words']]);
+  assert.equal((await admin('POST', '/act', { action: 'banned', id: 1 })).status, 400);
+  const after = await admin('POST', '/act', { action: 'ban', id: c.userId });
+  assert.deepEqual([after.reports.length, after.banned.length], [0, 1]);
+  assert.equal((await bo('GET', '/me')).status, 403);
+  await admin('POST', '/act', { action: 'unban', id: c.userId });
+  assert.equal((await bo('GET', '/me')).status, 200);
+  clock.now += 13 * 3600000;
+  assert.equal((await admin('GET', '/reports')).status, 401);
+  for (let i = 0; i < 10; i++) await call('', 'POST', '/admin/login', { password: 'wrong' });
+  assert.equal((await call('', 'POST', '/admin/login', { password: adminPassword })).status, 429);
+});
+
+test('admin is off without a long enough password', async (t) => {
+  for (const adminPassword of [undefined, '', 'short']) {
+    const { call } = await setup(t, { adminPassword });
+    assert.equal((await call('', 'POST', '/admin/login', { password: adminPassword ?? '' })).status, 503);
+  }
 });

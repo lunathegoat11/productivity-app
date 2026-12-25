@@ -12,13 +12,9 @@ Learners pick a nickname and join private groups (20 people at most) with a code
 
 There are no public posts, private messages or photos. Text is filtered for abuse, links and contact details. People can report a comment or block its author, two reports hide a comment until it is reviewed, and group owners can remove comments and members. Accounts have no password or email: they live on one device and cannot be recovered.
 
-Someone has to review reports:
+Someone has to review reports. Open `/admin.html` and sign in with the password in the `ADMIN_PASSWORD` environment variable. It must be at least 12 characters, and the page stays off until it is set. The same actions work on the server's command line: `npm run moderate list`, then `keep <comment id>`, `remove <comment id>`, `ban <user id>`, `banned` or `unban <user id>`.
 
-```bash
-npm run moderate list
-```
-
-Then use `npm run moderate keep <comment id>`, `remove <comment id>` or `ban <user id>`.
+Banning removes someone's comments and group memberships. It cannot stop them making a new account, but they would need a group code to get back in.
 
 ## Run
 
@@ -30,13 +26,13 @@ npm start
 
 Then open http://localhost:8080. Run the tests with `npm test`.
 
-Settings are environment variables: `PORT`, `DB_PATH` (default `data/learn.db`; put it on a persistent disk), and `IP_HEADER` when hosted behind a proxy, naming the header it puts the visitor's address in (`X-Real-IP` on Railway). Run one server process per database.
+Settings are environment variables: `PORT`, `DB_PATH` (default `data/learn.db`; put it on a persistent disk), `ADMIN_PASSWORD`, and `IP_HEADER` when hosted behind a proxy, naming the header it puts the visitor's address in (`X-Real-IP` on Railway). Run one server process per database.
 
 ## Layout
 
 - `js/content.js`: lessons and majors. Add lessons here; the format is described at the top.
 - `js/engine.js`: progress, XP, streaks and lesson order, with no DOM code.
-- `js/app.js`: screens. `js/community.js`: community screens.
+- `js/app.js`: screens. `js/community.js`: community screens. `admin.html` and `js/admin.js`: report review.
 - `js/challenge.js`: picks and grades the weekly questions, in the browser and on the server. Changing lesson content mid-week can change that week's questions.
 - `server/`: web server, API, text filter and moderation tool.
 - `sw.js`: offline cache. Add new files to its list.
