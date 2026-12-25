@@ -94,3 +94,10 @@ test('every script the app loads is in the offline list', async () => {
   const sw = await readFile(new URL('sw.js', root), 'utf8');
   for (const f of await readdir(new URL('js/', root))) if (f !== 'admin.js') assert.ok(sw.includes(`'js/${f}'`), f);
 });
+
+test('the length of an option does not give the answer away', () => {
+  const choices = SUBJECTS.flatMap((s) => TIERS.flatMap((t) => s.tiers[t].flatMap((x) => x.questions))).filter((q) => q[0] === 'm').map((q) => q[2].map((o) => o.length));
+  const longest = choices.filter(([right, ...wrong]) => right > Math.max(...wrong)).length / choices.length;
+  const shortest = choices.filter(([right, ...wrong]) => right < Math.min(...wrong)).length / choices.length;
+  assert.ok(longest < 0.35 && shortest < 0.35, `longest ${longest}, shortest ${shortest}`);
+});

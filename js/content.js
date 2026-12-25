@@ -21,8 +21,8 @@ export const SUBJECTS = [
           'To teach a model to spot cats, you give it photos labelled "cat" or "not cat". Those photos are the training data.',
         ], [
           ['m', 'What does a machine learning model learn from?', ['Examples', 'A battery', 'Its own opinions', 'The keyboard'], 'It finds patterns in the examples it was given.'],
-          ['m', 'You want a model that recognises dogs. What training data helps most?', ['Labelled photos of dogs and other things', 'One photo of a dog', 'Photos of only cats', 'A list of dog names'], 'It needs many labelled examples of both dogs and things that are not dogs.'],
-          ['m', 'Every dog in your training photos is on grass. What could go wrong?', ['It may mistake grass for a clue that means "dog"', 'It will refuse to run', 'It will only see in green', 'Nothing can go wrong'], 'Models use whatever pattern works in the training data, even a silly one.'],
+          ['m', 'You want a model that recognises dogs. What training data helps most?', ['Labelled photos of dogs and other things', 'Hundreds of photos of one single dog', 'Photos of cats, with no dogs in them', 'A long list of popular dog names'], 'It needs many labelled examples of both dogs and things that are not dogs.'],
+          ['m', 'Every dog in your training photos is on grass. What could go wrong?', ['It may mistake grass for a clue that means "dog"', 'It may refuse to look at any photo with a dog', 'It will learn to see only the colour green', 'Nothing, because every photo has a real dog'], 'Models use whatever pattern works in the training data, even a silly one.'],
         ]),
         l('ai-m2', 'When AI gets it wrong', [
           'A chatbot builds its answer by predicting likely words. Likely and true are different things, so it can state something false in a confident voice.',
@@ -39,7 +39,7 @@ export const SUBJECTS = [
           'A model that does well on training data and badly on new data is overfitting. It memorised the examples and missed the general pattern.',
         ], [
           ['m', 'Training accuracy is 99% and test accuracy is 62%. What is the likely problem?', ['Overfitting', 'Underfitting', 'Too much test data', 'A slow computer'], 'A big gap between the two scores is the classic sign of overfitting.'],
-          ['m', 'Which step usually reduces overfitting?', ['Collecting more varied training data', 'Training on the test set', 'Making the model much larger', 'Removing the test set'], 'Variety makes memorising harder and general patterns more useful.'],
+          ['m', 'Which step usually reduces overfitting?', ['Collecting more varied training data', 'Training for longer on the same data', 'Making the model much larger', 'Adding the test set to the training data'], 'Variety makes memorising harder and general patterns more useful.'],
           ['n', 'You have 1,000 examples and hold out 20% for testing. How many are left for training?', 800, '20% of 1,000 is 200, which leaves 800.'],
         ]),
         l('ai-h2', 'Inside a neuron', [
@@ -80,7 +80,7 @@ export const SUBJECTS = [
           'You can update it. `score = score + 5` reads the old value, adds 5, and stores the result.',
         ], [
           ['n', 'What is `x` after this runs?\n`x = 4\nx = x + 3`', 7, 'It starts at 4, then 3 is added.'],
-          ['m', 'What does `lives = 3` do?', ['Stores 3 in a variable called lives', 'Checks whether lives equals 3', 'Prints the number 3', 'Adds 3 to lives'], 'One equals sign means "store this value".'],
+          ['m', 'What does `lives = 3` do?', ['Stores 3 in a variable called lives', 'Checks whether lives is equal to 3', 'Adds 3 to the number stored in lives', 'Prints the word lives three times'], 'One equals sign means "store this value".'],
           ['n', 'What is `b` at the end?\n`a = 2\nb = a\na = 9`', 2, '`b` copied the value 2. Changing `a` later does not affect it.'],
         ]),
         l('code-m2', 'Making decisions', [
@@ -107,7 +107,7 @@ export const SUBJECTS = [
         ], [
           ['n', 'What does `f(3)` return?\n`def f(n):\n    return n * n + 1`', 10, '3 × 3 + 1 = 10.'],
           ['m', 'What is stored in `r`?\n`def g():\n    print(5)\n\nr = g()`', ['None', '5', '"5"', 'An error'], '`g` prints 5 but returns nothing, so `r` is None.'],
-          ['m', 'What runs after a `return` line is reached inside a function?', ['Nothing else in that call', 'The rest of the function', 'The function again', 'Every loop once more'], '`return` ends the call immediately.'],
+          ['m', 'What runs after a `return` line is reached inside a function?', ['Nothing else in that call', 'The rest of the function body', 'The function, from the top again', 'Only the lines that print something'], '`return` ends the call immediately.'],
         ]),
       ],
       college: [
@@ -139,8 +139,8 @@ export const SUBJECTS = [
           'Everything else should stay the same. If two things change at once, you cannot tell which one caused the result.',
         ], [
           ['m', 'You give plants different amounts of water and measure their height. What is the independent variable?', ['Amount of water', 'Plant height', 'Type of plant', 'Size of the pot'], 'Water is what you change on purpose.'],
-          ['m', 'What should stay the same in that experiment?', ['Sunlight and soil', 'Amount of water', 'Plant height', 'Nothing'], 'Keeping them constant makes the test fair.'],
-          ['m', 'Why repeat an experiment several times?', ['To check the result was not a fluke', 'To change the answer', 'To use up the materials', 'To avoid measuring'], 'Similar results across trials give you more confidence.'],
+          ['m', 'What should stay the same in that experiment?', ['Sunlight and soil', 'The amount of water', 'The height of each plant', 'Nothing has to stay the same'], 'Keeping them constant makes the test fair.'],
+          ['m', 'Why repeat an experiment several times?', ['To check the result was not a fluke', 'To get closer to the answer you wanted', 'To change more variables each time', 'To make the graph look more complete'], 'Similar results across trials give you more confidence.'],
         ]),
         l('sci-m2', 'States of matter', [
           'Particles in a solid vibrate in place. In a liquid they slide past each other. In a gas they spread out and move freely.',
@@ -207,7 +207,7 @@ export const SUBJECTS = [
         ], [
           ['m', 'In grass → rabbit → fox, which is the producer?', ['Grass', 'Rabbit', 'Fox', 'None'], 'Grass makes its own food using sunlight.'],
           ['n', 'Plants hold 1,000 units of energy. By the 10% rule, how much reaches the animals that eat them?', 100, '10% of 1,000 is 100.'],
-          ['m', 'What do decomposers do?', ['Return nutrients to the soil', 'Make sunlight', 'Hunt rabbits', 'Produce most of the oxygen'], 'Fungi and bacteria recycle dead material.'],
+          ['m', 'What do decomposers do?', ['Return nutrients to the soil', 'Make their own food from sunlight', 'Hunt and eat the top predators', 'Turn soil into living animals'], 'Fungi and bacteria recycle dead material.'],
         ]),
       ],
       high: [
@@ -235,7 +235,7 @@ export const SUBJECTS = [
         ], [
           ['n', 'Vmax = 100 and [S] = Km. What is v?', 50, 'By definition, v is half of Vmax at Km.'],
           ['n', 'Vmax = 120, Km = 2 and [S] = 4. What is v?', 80, '120 × 4 / (2 + 4) = 80.'],
-          ['m', 'What does a pure competitive inhibitor do?', ['Raises apparent Km and leaves Vmax unchanged', 'Lowers Vmax and leaves Km unchanged', 'Lowers both', 'Changes ΔG'], 'Enough substrate can outcompete it, so Vmax is still reachable.'],
+          ['m', 'What does a pure competitive inhibitor do?', ['Raises apparent Km and leaves Vmax unchanged', 'Lowers Vmax and leaves apparent Km unchanged', 'Lowers both Vmax and apparent Km by the same factor', 'Raises Vmax and leaves apparent Km unchanged'], 'Enough substrate can outcompete it, so Vmax is still reachable.'],
         ]),
         l('bio-c2', 'Hardy–Weinberg', [
           'For two alleles, p + q = 1. With random mating and no selection, mutation, migration or drift, genotype frequencies are p², 2pq and q².',
@@ -243,7 +243,7 @@ export const SUBJECTS = [
         ], [
           ['n', '9% of a population shows a recessive trait. What is q?', 0.3, '√0.09 = 0.3.'],
           ['n', 'With q = 0.3, what percent of the population are heterozygous?', 42, '2 × 0.7 × 0.3 = 0.42.'],
-          ['m', 'Genotype frequencies differ clearly from p², 2pq, q². What follows?', ['At least one assumption is violated', 'Natural selection is proven', 'The gene does not exist', 'p + q is not 1'], 'Selection is one possibility among several, including nonrandom mating.'],
+          ['m', 'Genotype frequencies differ clearly from p², 2pq, q². What follows?', ['At least one assumption is violated', 'Natural selection must be acting on this gene', 'The gene must have more than two alleles', 'p + q can no longer equal 1 for this gene'], 'Selection is one possibility among several, including nonrandom mating.'],
         ]),
       ],
     },
@@ -265,7 +265,7 @@ export const SUBJECTS = [
           'Two forces in the same direction add up. In opposite directions, subtract to find the net force.',
         ], [
           ['n', 'You push a box right with 30 N while friction pushes left with 12 N. What is the net force in N?', 18, '30 − 12 = 18, to the right.'],
-          ['m', 'Forces on a moving hockey puck are balanced. What does it do?', ['Keeps moving at the same speed and direction', 'Stops at once', 'Speeds up', 'Turns around'], 'No net force means no change in motion.'],
+          ['m', 'Forces on a moving hockey puck are balanced. What does it do?', ['Keeps moving at the same speed and direction', 'Slows down gradually until it comes to a stop', 'Speeds up slowly in the direction it is moving', 'Stops at once, because no force is pushing it'], 'No net force means no change in motion.'],
           ['m', 'Which force slows a sliding book?', ['Friction', 'Magnetism', 'Buoyancy', 'Sunlight'], 'Friction acts against the sliding motion.'],
         ]),
       ],
@@ -293,7 +293,7 @@ export const SUBJECTS = [
           'The period is T = 2π/ω. It does not depend on amplitude, as long as the spring stays linear.',
         ], [
           ['n', 'k = 200 N/m and m = 2 kg. What is ω in rad/s?', 10, '√(200 / 2) = 10.'],
-          ['m', 'You double the amplitude of an ideal mass–spring system. What happens to the period?', ['It does not change', 'It doubles', 'It halves', 'It rises by √2'], 'A longer path is covered at a proportionally higher speed.'],
+          ['m', 'You double the amplitude of an ideal mass–spring system. What happens to the period?', ['It does not change', 'It becomes twice as long', 'It becomes half as long', 'It rises by a factor of √2'], 'A longer path is covered at a proportionally higher speed.'],
           ['n', 'Mass becomes 4 times larger. By what factor does the period grow?', 2, 'T is proportional to √m.'],
         ]),
         l('phy-c2', "Gauss's law", [
@@ -342,8 +342,8 @@ export const SUBJECTS = [
           'Ice cream sales and sunburn rise together because sun drives both. Here the sun is a confounding variable.',
         ], [
           ['m', 'Which r shows the strongest linear relationship?', ['−0.9', '0.5', '0.1', '0.8'], 'Strength is the distance from 0. The sign gives direction.'],
-          ['m', 'Towns with more firefighters have more fires. What is the best explanation?', ['Bigger towns have more of both', 'Firefighters cause fires', 'Fires are good for hiring', 'The data must be fake'], 'Town size is the confounder.'],
-          ['m', 'What gives the best evidence that one thing causes another?', ['A randomised experiment', 'A large r value', 'A survey', 'A scatter plot'], 'Random assignment balances the confounders on average.'],
+          ['m', 'Towns with more firefighters have more fires. What is the best explanation?', ['Bigger towns have more of both', 'Having more firefighters causes more fires', 'Fires make people move to the town', 'It must be a coincidence'], 'Town size is the confounder.'],
+          ['m', 'What gives the best evidence that one thing causes another?', ['A randomised experiment', 'A correlation close to 1', 'A very large online survey', 'A scatter plot with a clear trend'], 'Random assignment balances the confounders on average.'],
         ]),
       ],
       college: [
@@ -351,7 +351,7 @@ export const SUBJECTS = [
           'A p-value is the probability of data at least as extreme as yours, assuming the null hypothesis is true.',
           'It is not the probability that the null is true. A tiny effect can also have a tiny p-value if the sample is large enough.',
         ], [
-          ['m', 'p = 0.03. Which statement is correct?', ['If the null were true, data this extreme would occur about 3% of the time', 'There is a 3% chance the null is true', 'There is a 97% chance the effect is real', 'The effect is large'], 'The p-value is calculated under the assumption that the null holds.'],
+          ['m', 'p = 0.03. Which statement is correct?', ['If the null were true, data this extreme would occur about 3% of the time', 'There is a 3% chance that the null is true, given the data that you observed', 'There is a 97% chance that the effect is real and would appear again in a new study', 'The effect is large, because only about 3% of all studies find a value this small'], 'The p-value is calculated under the assumption that the null holds.'],
           ['n', 'You run 100 tests at α = 0.05 and every null is true. How many false positives do you expect?', 5, '100 × 0.05 = 5.'],
           ['m', 'What is a Type II error?', ['Missing a real effect', 'Finding an effect that is not there', 'Using the wrong test', 'Having a small sample'], 'Its probability is β, and power is 1 − β.'],
         ]),

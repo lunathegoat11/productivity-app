@@ -36,6 +36,6 @@ Settings are environment variables: `PORT`, `DB_PATH` (default `data/learn.db`; 
 - `js/engine.js`: progress, XP, streaks and lesson order, with no DOM code.
 - `js/app.js`: screens. `js/community.js`: community screens. `admin.html` and `js/admin.js`: report review.
 - `js/feed.js`: decides what the feed shows. `js/feed-view.js`: the feed screen. `js/explore.js`: slider cards.
-- `js/challenge.js`: picks and grades the weekly questions. The server saves each week's pick, so adding lessons is safe at any time. Do not delete or renumber questions.
+- `js/challenge.js`: picks and grades the weekly questions. The server saves each week's pick, so adding lessons is safe at any time. Do not delete or renumber questions, or reword a right answer in the current week: saved attempts are marked against its text.
 - `server/`: web server, API, text filter and moderation tool.
 - `sw.js`: offline cache. Add new files to its list.

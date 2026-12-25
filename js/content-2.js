@@ -9,24 +9,24 @@ export const MORE = {
         'Others predict a number, such as tomorrow\'s temperature. That is regression.',
       ], [
         ['m', 'An app looks at a photo and says which bird it is. What kind of task is that?', ['Classification', 'Regression', 'Sorting by size', 'Counting'], 'The answer is one category from a list of birds.'],
-        ['m', 'Which of these is a regression task?', ['Predicting the price of a house', 'Deciding if an email is spam', 'Naming the language of a text', 'Recognising a face'], 'A price is a number on a scale.'],
+        ['m', 'Which of these is a regression task?', ['Predicting the price of a house', 'Deciding whether an email is spam', 'Naming the language of a text', 'Recognising whose face is in a photo'], 'A price is a number on a scale.'],
         ['m', 'A model predicts whether it will rain tomorrow, yes or no. Which kind is it?', ['Classification', 'Regression', 'Neither', 'Both at once'], 'Yes and no are two categories.'],
       ]),
       l('ai-m4', 'How recommendations work', [
         'Video and music apps guess what you will like from what you watched, skipped or replayed, and from people with similar habits.',
         'These systems usually aim to keep you watching. That is not the same as showing you what is true or good for you.',
       ], [
-        ['m', 'You replay three cooking videos. What will the app probably do?', ['Show more cooking videos', 'Stop showing videos', 'Delete your account', 'Show only news'], 'Replays are a strong sign of interest.'],
+        ['m', 'You replay three cooking videos. What will the app probably do?', ['Show more cooking videos', 'Show fewer cooking videos', 'Show only videos you missed', 'Ask you to pick a new hobby'], 'Replays are a strong sign of interest.'],
         ['m', 'Which of these tells a video app something about your taste, even if you never press "like"?', ['How long you watch', 'The colour of your shirt', 'The size of your desk', 'Your favourite pencil'], 'Watch time is one of the most useful signals.'],
-        ['m', 'Your feed shows only one side of an argument. What is a likely reason?', ['It learned to show what you already click on', 'There is only one side', 'Your phone is broken', 'Everyone sees the same feed'], 'Feeds are personal, so yours can become narrow.'],
+        ['m', 'Your feed shows only one side of an argument. What is a likely reason?', ['It learned to show what you already click on', 'The other side never posts any videos', 'Every person is shown exactly the same feed', 'Apps must check that each video is fair'], 'Feeds are personal, so yours can become narrow.'],
       ]),
       l('ai-m5', 'Asking a chatbot well', [
         'A chatbot only knows what you tell it plus what it learned in training. Clear details give better answers.',
         'Say who it is for, how long it should be, and what you have already tried. Never include passwords or private details.',
       ], [
-        ['m', 'Which request will probably get the most useful answer?', ['Explain photosynthesis to a 7th grader in 5 sentences', 'Photosynthesis', 'Tell me stuff', 'Explain it'], 'It gives the topic, the audience and the length.'],
+        ['m', 'Which request will probably get the most useful answer?', ['Explain photosynthesis to a 7th grader in 5 sentences', 'Tell me everything there is to know about plants', 'Photosynthesis, and please make it really good', 'Explain it like last time, but a bit better'], 'It gives the topic, the audience and the length.'],
         ['m', 'Which of these should you never type into a chatbot?', ['Your password', 'A maths question', 'A topic you like', 'A word you do not know'], 'You cannot be sure who may see what you type or how long it is kept.'],
-        ['m', 'The first answer is too hard to follow. What is a good next step?', ['Ask for a simpler version with an example', 'Ask the exact same thing again', 'Give up on the topic', 'Copy it without reading'], 'Saying what went wrong helps the next answer.'],
+        ['m', 'The first answer is too hard to follow. What is a good next step?', ['Ask for a simpler version with an example', 'Ask the exact same question one more time', 'Copy it out and hope it makes sense later', 'Decide that the topic is too hard for you'], 'Saying what went wrong helps the next answer.'],
       ]),
     ],
     high: [
@@ -50,9 +50,9 @@ export const MORE = {
         'Language models split text into tokens, which are whole words or pieces of words. Each token is turned into a list of numbers.',
         'The model predicts the next token, adds it to the text, and repeats. The context window is the most tokens it can consider at once.',
       ], [
-        ['m', 'What does a language model produce at each step?', ['A probability for each possible next token', 'A full checked essay', 'A web search', 'A picture of the text'], 'One token is then picked from those probabilities.'],
+        ['m', 'What does a language model produce at each step?', ['A probability for each possible next token', 'A complete answer, checked for errors', 'A list of web pages that match the text', 'The one sentence it memorised in training'], 'One token is then picked from those probabilities.'],
         ['n', 'A model has a context window of 8,000 tokens. Your text uses 6,500. How many are left?', 1500, '8,000 − 6,500 = 1,500.'],
-        ['m', 'A long chat goes past the context window. What can happen?', ['The model loses the earliest messages', 'The model gets smarter', 'The chat becomes private', 'Tokens turn into images'], 'Text outside the window is not seen by the model.'],
+        ['m', 'A long chat goes past the context window. What can happen?', ['The model loses the earliest messages', 'The model remembers it all but slows down', 'The model starts learning from the chat', 'The window grows to fit the whole chat'], 'Text outside the window is not seen by the model.'],
       ]),
     ],
     college: [
@@ -62,7 +62,7 @@ export const MORE = {
       ], [
         ['n', 'Softmax is applied to four equal scores. What is each probability?', 0.25, 'Equal scores share the total of 1.'],
         ['n', 'The true class gets probability 1. What is the cross-entropy loss?', 0, '−log(1) = 0.'],
-        ['m', 'You add 10 to every score before softmax. What happens to the probabilities?', ['They stay the same', 'They all rise', 'They become equal', 'They sum to 10'], 'The factor e¹⁰ cancels from top and bottom.'],
+        ['m', 'You add 10 to every score before softmax. What happens to the probabilities?', ['They stay the same', 'They all rise by the same amount', 'They move closer to being equal', 'The largest one gets larger'], 'The factor e¹⁰ cancels from top and bottom.'],
       ]),
       l('ai-c4', 'Bias, variance and regularisation', [
         'High bias means the model is too simple to fit the pattern. High variance means it changes a lot with the training sample.',
@@ -78,7 +78,7 @@ export const MORE = {
       ], [
         ['n', 'Self-attention runs over 50 tokens. How many scores does one head compute?', 2500, '50 × 50 = 2,500.'],
         ['n', 'The key dimension d is 64. By what number are the scores divided?', 8, '√64 = 8.'],
-        ['m', 'Why do transformers need positional information?', ['Attention alone ignores token order', 'To save memory', 'To make text shorter', 'To avoid using softmax'], 'Without it, shuffling the input only shuffles the output.'],
+        ['m', 'Why do transformers need positional information?', ['Attention alone ignores token order', 'Attention only works on sorted tokens', 'Tokens would otherwise have no meaning', 'Softmax needs it to sum to 1'], 'Without it, shuffling the input only shuffles the output.'],
       ]),
     ],
   },
@@ -104,9 +104,9 @@ export const MORE = {
         'A bug is a mistake in code. A syntax error breaks the language rules, so the code cannot run at all.',
         'A logic error runs but gives the wrong result. Print values along the way to see where things go wrong.',
       ], [
-        ['m', 'What is wrong with `print("hi"`?', ['A bracket is missing', 'hi is misspelled', 'It needs a number', 'Nothing'], 'Every opening bracket needs a closing one.'],
+        ['m', 'What is wrong with `print("hi"`?', ['A bracket is missing', 'hi should be a number', 'The quotes are the wrong kind', 'print needs a capital P'], 'Every opening bracket needs a closing one.'],
         ['m', 'Code for the area of a rectangle uses `width + height`. What kind of error is it?', ['Logic error', 'Syntax error', 'Typing error', 'No error'], 'It runs, but the area needs multiplication.'],
-        ['m', 'What is a good first step when the output is wrong?', ['Print the values along the way', 'Delete all the code', 'Buy a new computer', 'Change random lines'], 'Seeing the values shows you where they stop making sense.'],
+        ['m', 'What is a good first step when the output is wrong?', ['Print the values along the way', 'Rewrite the whole program from scratch', 'Change lines until the output looks right', 'Run it again and hope it works'], 'Seeing the values shows you where they stop making sense.'],
       ]),
     ],
     high: [
@@ -116,7 +116,7 @@ export const MORE = {
       ], [
         ['n', 'What is `len(d)`?\n`d = {"a": 1, "b": 2}\nd["a"] = 9\nd["c"] = 3`', 3, 'The key "a" was replaced and "c" was added, leaving a, b and c.'],
         ['n', 'With `s = {"x": 4}`, what does `s.get("y", 7)` return?', 7, 'The key "y" is missing, so the default comes back.'],
-        ['m', 'Which task suits a dictionary best?', ['Looking up a price by product name', 'Keeping a queue in order', 'Adding two numbers', 'Printing one line'], 'You have a key and want its value.'],
+        ['m', 'Which task suits a dictionary best?', ['Looking up a price by product name', 'Keeping a line of people in order', 'Repeating an action ten times', 'Storing one number for later use'], 'You have a key and want its value.'],
       ]),
       l('code-h4', 'And, or, not', [
         '`and` is true only when both sides are true. `or` is true when at least one side is. `not` flips the value.',
@@ -132,7 +132,7 @@ export const MORE = {
       ], [
         ['n', 'How many times does the loop body run?\n`n = 10\nwhile n > 1:\n    n = n // 2`', 3, '10 → 5 → 2 → 1, which is three passes.'],
         ['n', 'What is `17 % 5`?', 2, '17 = 3 × 5 + 2.'],
-        ['m', 'What does this do?\n`i = 0\nwhile i < 3:\n    print(i)`', ['Prints 0 forever', 'Prints 0, 1, 2', 'Prints nothing', 'Prints 3 once'], '`i` never changes, so the condition stays true.'],
+        ['m', 'What does this do?\n`i = 0\nwhile i < 3:\n    print(i)`', ['Prints 0 forever', 'Prints 0, 1, 2 and stops', 'Prints 0 once and stops', 'Prints 0, 1, 2, 3 and stops'], '`i` never changes, so the condition stays true.'],
       ]),
     ],
     college: [
@@ -158,7 +158,7 @@ export const MORE = {
       ], [
         ['n', 'Of 5 customers, 3 have exactly one order each and 2 have none. How many rows does customers LEFT JOIN orders give?', 5, 'Three matched rows plus two with NULL.'],
         ['n', 'Same data. How many rows does the INNER JOIN give?', 3, 'Customers without orders are dropped.'],
-        ['m', 'What is the safest way to put user input in an SQL query?', ['Parameterised queries', 'String concatenation', 'Removing spaces', 'Upper-casing it'], 'The database then treats the input as data, which prevents SQL injection.'],
+        ['m', 'What is the safest way to put user input in an SQL query?', ['Parameterised queries', 'Joining strings and checking for quotes', 'Hiding the input box', 'Limiting the input to 50 characters'], 'The database then treats the input as data, which prevents SQL injection.'],
       ]),
     ],
   },
@@ -178,7 +178,7 @@ export const MORE = {
       ], [
         ['m', 'Lava cools and hardens. What type of rock forms?', ['Igneous', 'Sedimentary', 'Metamorphic', 'Fossil'], 'Basalt is a common example.'],
         ['m', 'In which type of rock are fossils most often found?', ['Sedimentary', 'Igneous', 'Metamorphic', 'All equally'], 'Layers of mud can bury remains gently. Melting destroys them.'],
-        ['m', 'Limestone becomes marble. What caused it?', ['Heat and pressure', 'Rain', 'Sunlight', 'Magnetism'], 'That makes marble a metamorphic rock.'],
+        ['m', 'Limestone becomes marble. What caused it?', ['Heat and pressure', 'Cooling lava', 'Wind and heavy rain', 'Layers of mud'], 'That makes marble a metamorphic rock.'],
       ]),
       l('sci-m5', 'Density', [
         'Density tells you how much mass is packed into a space: density = mass ÷ volume.',
@@ -186,7 +186,7 @@ export const MORE = {
       ], [
         ['n', 'A block has a mass of 40 g and a volume of 20 cm³. What is its density in g/cm³?', 2, '40 ÷ 20 = 2.'],
         ['m', 'Will that block, at 2 g/cm³, float in water?', ['No, it sinks', 'Yes, it floats', 'Only if it is painted', 'Only in cold water'], 'It is denser than water.'],
-        ['m', 'Why does ice float?', ['It is less dense than liquid water', 'It is colder', 'It is harder', 'It weighs nothing'], 'Water expands when it freezes.'],
+        ['m', 'Why does ice float?', ['It is less dense than liquid water', 'It is colder than the water around it', 'It is harder than liquid water is', 'It contains no water, only trapped air'], 'Water expands when it freezes.'],
       ]),
     ],
     high: [
@@ -195,7 +195,7 @@ export const MORE = {
         'Across a row, atoms get smaller because the nucleus pulls harder. Down a group they get larger as shells are added.',
       ], [
         ['m', 'Which element behaves most like sodium (Na)?', ['Potassium', 'Neon', 'Chlorine', 'Iron'], 'Both are in group 1, with one outer electron.'],
-        ['m', 'Why do noble gases rarely react?', ['Their outer shells are full', 'They have no electrons', 'They are too cold', 'They have no protons'], 'A full outer shell is stable.'],
+        ['m', 'Why do noble gases rarely react?', ['Their outer shells are full', 'They have no electrons at all', 'Their nuclei have no charge', 'They have one outer electron'], 'A full outer shell is stable.'],
         ['m', 'Which atom is largest?', ['Potassium', 'Sodium', 'Lithium', 'Hydrogen'], 'All are in group 1, and potassium is the furthest down.'],
       ]),
       l('sci-h4', 'Ionic and covalent bonds', [
@@ -211,7 +211,7 @@ export const MORE = {
         'Higher temperature, higher concentration and more surface area speed up reactions. A catalyst lowers the activation energy and is not used up.',
       ], [
         ['m', 'Which dissolves and reacts fastest in the same acid?', ['Powdered chalk', 'One large lump of chalk', 'Two half lumps', 'All the same'], 'Powder has far more surface exposed.'],
-        ['m', 'What does a catalyst do?', ['Lowers the activation energy', 'Adds heat', 'Makes more product in total', 'Gets used up first'], 'The reaction gets there faster by an easier route.'],
+        ['m', 'What does a catalyst do?', ['Lowers the activation energy', 'Raises the temperature of the mixture', 'Increases the total amount of product', 'Gets used up in place of a reactant'], 'The reaction gets there faster by an easier route.'],
         ['n', 'A reaction makes 60 cm³ of gas in 20 s. What is the average rate in cm³/s?', 3, '60 ÷ 20 = 3.'],
       ]),
     ],
@@ -229,7 +229,7 @@ export const MORE = {
         'Spontaneous does not mean fast. Diamond turning into graphite has a negative ΔG at room conditions, yet it is immeasurably slow.',
       ], [
         ['n', 'ΔH = −50 kJ, T = 300 K, ΔS = −0.1 kJ/K. What is ΔG in kJ?', -20, '−50 − 300 × (−0.1) = −50 + 30 = −20.'],
-        ['m', 'ΔH is positive and ΔS is positive. When is the process spontaneous?', ['At high temperature', 'At low temperature', 'Always', 'Never'], 'The −TΔS term has to outweigh ΔH.'],
+        ['m', 'ΔH is positive and ΔS is positive. When is the process spontaneous?', ['At high temperature', 'At low temperature only', 'At every temperature', 'At no temperature'], 'The −TΔS term has to outweigh ΔH.'],
         ['n', 'ΔH = 60 kJ and ΔS = 0.2 kJ/K. Above what temperature in K is it spontaneous?', 300, 'T = ΔH / ΔS = 60 / 0.2.'],
       ]),
       l('sci-c5', 'Rate laws', [
@@ -249,7 +249,7 @@ export const MORE = {
         'Chlorophyll, the green substance in leaves, absorbs the light. Plants also need to use that sugar for energy, day and night.',
       ], [
         ['m', 'Which gas do plants take in for photosynthesis?', ['Carbon dioxide', 'Oxygen', 'Nitrogen', 'Helium'], 'It enters through tiny holes in the leaves.'],
-        ['m', 'Where does most of the mass of a grown tree come from?', ['Carbon dioxide and water', 'Soil', 'Sunlight', 'Fertiliser'], 'Soil supplies only a small amount of minerals.'],
+        ['m', 'Where does most of the mass of a grown tree come from?', ['Carbon dioxide and water', 'Minerals taken up from the soil', 'Sunlight stored in the wood', 'Nitrogen in the air'], 'Soil supplies only a small amount of minerals.'],
         ['m', 'Why do most leaves look green?', ['Chlorophyll reflects green light', 'Chlorophyll absorbs only green light', 'Water is green', 'Oxygen is green'], 'You see the light that is not absorbed.'],
       ]),
       l('bio-m4', 'Heart and blood', [
@@ -265,7 +265,7 @@ export const MORE = {
         'If the trait is inherited, it becomes more common over generations. This is natural selection. Single animals do not evolve during their lives.',
       ], [
         ['m', 'Dark mice on dark rock are eaten less often than pale mice. What happens over many generations?', ['Dark fur becomes more common', 'Pale fur becomes more common', 'Each mouse changes colour', 'Nothing changes'], 'More dark mice survive to have young.'],
-        ['m', 'Which of these can be passed on to children through genes?', ['Natural eye colour', 'A scar', 'A pierced ear', 'Knowing French'], 'Changes to the body during life are not written into genes.'],
+        ['m', 'Which of these can be passed on to children through genes?', ['Natural eye colour', 'A scar from a fall', 'Strong muscles from training', 'Knowing how to speak French'], 'Changes to the body during life are not written into genes.'],
         ['m', 'How does thick blubber help a seal?', ['It keeps the seal warm', 'It helps it see', 'It makes it lighter on land', 'It helps it breathe'], 'It holds in heat in cold water.'],
       ]),
     ],
@@ -284,14 +284,14 @@ export const MORE = {
       ], [
         ['m', 'What molecule do cells use directly as an energy supply?', ['ATP', 'DNA', 'Oxygen', 'Lactate'], 'Breaking ATP into ADP releases usable energy.'],
         ['n', 'How many molecules of O₂ are used per glucose?', 6, 'See the balanced equation.'],
-        ['m', 'Do plant cells carry out respiration?', ['Yes, all the time', 'No, never', 'Only at noon', 'Only in winter'], 'They need ATP too, and photosynthesis stops in the dark.'],
+        ['m', 'Do plant cells carry out respiration?', ['Yes, all the time', 'No, they only do photosynthesis', 'Only at night, when it is dark', 'Only in the roots, under the soil'], 'They need ATP too, and photosynthesis stops in the dark.'],
       ]),
       l('bio-h5', 'The immune system', [
         'White blood cells respond to antigens, which are molecules on the surface of invaders. Antibodies are proteins that bind to one specific antigen.',
         'Memory cells remain after an infection or vaccine, so the next response is faster and stronger.',
       ], [
-        ['m', 'How does a vaccine protect you?', ['It trains memory cells without causing the full disease', 'It kills all bacteria in the body', 'It replaces your blood', 'It blocks the nose'], 'It shows the immune system an antigen safely.'],
-        ['m', 'Why do antibiotics not cure a cold?', ['Colds are caused by viruses', 'Colds are too mild', 'Antibiotics are vitamins', 'Colds are caused by fungi'], 'Antibiotics target parts of bacteria that viruses lack.'],
+        ['m', 'How does a vaccine protect you?', ['It trains memory cells without causing the full disease', 'It gives you a medicine that kills germs for the rest of your life', 'It adds a layer to your skin that germs cannot cross', 'It replaces your white blood cells with stronger ones'], 'It shows the immune system an antigen safely.'],
+        ['m', 'Why do antibiotics not cure a cold?', ['Colds are caused by viruses', 'Colds are caused by fungi', 'Cold bacteria are all resistant', 'Antibiotics work only on skin infections'], 'Antibiotics target parts of bacteria that viruses lack.'],
         ['m', 'Why can flu infect you again next year?', ['Its antigens change', 'Memory cells never form', 'It is a bacterium', 'Antibodies attack you'], 'Older antibodies may no longer fit the new version.'],
       ]),
     ],
@@ -302,15 +302,15 @@ export const MORE = {
       ], [
         ['n', 'What net charge, in units of e, leaves the cell per cycle of the Na⁺/K⁺ pump?', 1, '3 positive charges go out and 2 come in.'],
         ['m', 'Which crosses a pure lipid bilayer most easily?', ['O₂', 'Na⁺', 'Glucose', 'Cl⁻'], 'It is small and nonpolar.'],
-        ['m', 'A red blood cell is placed in pure water. What happens?', ['It swells and may burst', 'It shrinks', 'Nothing', 'It divides'], 'Water moves by osmosis towards the higher solute concentration inside.'],
+        ['m', 'A red blood cell is placed in pure water. What happens?', ['It swells and may burst', 'It shrinks as water leaves', 'Nothing, as water cannot cross', 'It pumps the water back out'], 'Water moves by osmosis towards the higher solute concentration inside.'],
       ]),
       l('bio-c4', 'Gene regulation: the lac operon', [
         'In E. coli, the lac operon encodes proteins for using lactose. Without lactose, a repressor sits on the operator and blocks transcription.',
         'Allolactose, made from lactose, releases the repressor. Low glucose raises cAMP, and CAP–cAMP then boosts transcription.',
       ], [
         ['m', 'When is the lac operon transcribed most strongly?', ['Lactose present, glucose absent', 'Both present', 'Both absent', 'Glucose present, lactose absent'], 'The repressor is off and CAP is active.'],
-        ['m', 'A mutant repressor cannot bind the operator. What is the result?', ['Transcription even without lactose', 'No transcription at all', 'Transcription only with glucose', 'No change'], 'Nothing blocks the polymerase, so expression is constitutive.'],
-        ['m', 'A mutant repressor cannot bind allolactose, but still binds DNA. What is the result?', ['The operon stays off even with lactose', 'The operon is always on', 'Normal regulation', 'The operon needs glucose'], 'The repressor can never be released.'],
+        ['m', 'A mutant repressor cannot bind the operator. What is the result?', ['Transcription even without lactose', 'No transcription, even with lactose', 'Transcription only when lactose is present', 'Transcription only when glucose is high'], 'Nothing blocks the polymerase, so expression is constitutive.'],
+        ['m', 'A mutant repressor cannot bind allolactose, but still binds DNA. What is the result?', ['The operon stays off even with lactose', 'The operon stays on even without lactose', 'The operon responds to lactose as normal', 'The operon turns on only without glucose'], 'The repressor can never be released.'],
       ]),
       l('bio-c5', 'Action potentials', [
         'A resting neuron sits near −70 mV. At threshold, voltage-gated Na⁺ channels open, Na⁺ rushes in, and the membrane depolarises.',
@@ -329,14 +329,14 @@ export const MORE = {
         'In a series circuit there is one path. In a parallel circuit there are several, so one bulb can go out while the others stay lit.',
       ], [
         ['m', 'One bulb in a series circuit burns out. What happens to the others?', ['They go out', 'They stay the same', 'They get brighter', 'They flash'], 'The only path is broken.'],
-        ['m', 'Why are the lights in a house wired in parallel?', ['Each can be switched separately', 'It uses no wire', 'It makes them blue', 'It stops all heat'], 'Each light has its own path.'],
+        ['m', 'Why are the lights in a house wired in parallel?', ['Each can be switched separately', 'The current has only one path to follow', 'The lights then use no energy at all', 'It makes every light share one switch'], 'Each light has its own path.'],
         ['m', 'Which material would complete a circuit?', ['Copper wire', 'Plastic ruler', 'Rubber band', 'Dry wood'], 'Metals conduct electricity well.'],
       ]),
       l('phy-m4', 'Light and sound', [
         'Sound is a vibration that travels through a material. It cannot travel through empty space. Light can.',
         'Light is much faster: about 300,000 km/s, against about 340 m/s for sound in air. That is why you see lightning before you hear thunder.',
       ], [
-        ['m', 'Why is there no sound in space?', ['There is almost nothing to vibrate', 'It is too dark', 'It is too bright', 'Stars absorb it'], 'Sound needs a material to travel through.'],
+        ['m', 'Why is there no sound in space?', ['There is almost nothing to vibrate', 'Space is too cold for sound to move', 'Sound moves too slowly to cross space', 'Light from the stars drowns it out'], 'Sound needs a material to travel through.'],
         ['n', 'Sound travels at 340 m/s. How many metres away is lightning if thunder arrives 3 s later?', 1020, '340 × 3 = 1,020, or about 1 km.'],
         ['m', 'A guitar string vibrates faster. What happens to the note?', ['It gets higher', 'It gets lower', 'It gets quieter', 'Nothing'], 'Faster vibration means a higher pitch.'],
       ]),
@@ -346,7 +346,7 @@ export const MORE = {
       ], [
         ['n', 'A 300 N child sits 2 m from the pivot of a seesaw. How far, in m, must a 600 N adult sit to balance?', 1, '300 × 2 = 600 × 1.'],
         ['m', 'Where is it easiest to push a door open?', ['Far from the hinges', 'Next to the hinges', 'In the middle', 'It makes no difference'], 'More distance from the pivot means more turning effect.'],
-        ['m', 'Which of these is a lever?', ['A bottle opener', 'A candle', 'A window', 'A magnet'], 'It turns around its contact point with the cap.'],
+        ['m', 'Which of these is a lever?', ['A bottle opener', 'A drinking glass', 'A window pane', 'A rubber ball'], 'It turns around its contact point with the cap.'],
       ]),
     ],
     high: [
@@ -372,7 +372,7 @@ export const MORE = {
       ], [
         ['n', 'What is the momentum, in kg·m/s, of a 3 kg object moving at 4 m/s?', 12, '3 × 4 = 12.'],
         ['n', 'A 2 kg cart at 6 m/s hits a 4 kg cart at rest and they stick. What is their speed in m/s?', 2, '12 / (2 + 4) = 2.'],
-        ['m', 'Why bend your knees when you land?', ['It lengthens the stopping time', 'It lowers your mass', 'It raises your momentum', 'It stops gravity'], 'More time for the same momentum change means less force.'],
+        ['m', 'Why bend your knees when you land?', ['It lengthens the stopping time', 'It lowers your momentum before you land', 'It makes gravity pull on you less', 'It shortens the time you take to stop'], 'More time for the same momentum change means less force.'],
       ]),
     ],
     college: [
@@ -409,15 +409,15 @@ export const MORE = {
         'A scale that does not start at 0 can make a small difference between bars look huge.',
       ], [
         ['m', 'Which graph best shows a plant\'s height each week?', ['Line graph', 'Pie chart', 'A single bar', 'A word list'], 'Time runs along the bottom and the line shows growth.'],
-        ['m', 'Bars show 98 and 100, and the scale starts at 97. What is misleading?', ['The second bar looks 3 times as tall', 'The numbers are wrong', 'Bars cannot show numbers', 'Nothing'], 'The drawn heights are 1 and 3, although the values are nearly equal.'],
+        ['m', 'Bars show 98 and 100, and the scale starts at 97. What is misleading?', ['The second bar looks 3 times as tall', 'The two values should be added together', 'The bars are drawn in the wrong order', 'Nothing, the bars show the true ratio'], 'The drawn heights are 1 and 3, although the values are nearly equal.'],
         ['n', 'A pie chart shows 25% of 80 students walk to school. How many walk?', 20, 'A quarter of 80 is 20.'],
       ]),
       l('stat-m4', 'Samples', [
         'You cannot ask everyone, so you ask a sample. A good sample looks like the whole group.',
         'Picking at random helps make it fair. Asking only your friends does not.',
       ], [
-        ['m', 'You want the favourite sport of a whole school. Whom should you ask?', ['Students picked at random', 'The football team', 'Your friends', 'The teachers'], 'Everyone then has an equal chance of being included.'],
-        ['m', 'A survey about screen time is only posted online. What is the problem?', ['It misses people who are rarely online', 'It is too cheap', 'It has too many answers', 'There is no problem'], 'Those people are exactly the ones who differ.'],
+        ['m', 'You want the favourite sport of a whole school. Whom should you ask?', ['Students picked at random', 'Everyone on the football team', 'All the friends in your class', 'Whoever stays after school'], 'Everyone then has an equal chance of being included.'],
+        ['m', 'A survey about screen time is only posted online. What is the problem?', ['It misses people who are rarely online', 'It reaches people who are online too little', 'Online answers can never be counted properly', 'There is no problem if many people reply'], 'Those people are exactly the ones who differ.'],
         ['n', 'In a random sample of 50 students, 10 cycle. About how many of 600 students cycle?', 120, '10/50 is 20%, and 20% of 600 is 120.'],
       ]),
       l('stat-m5', 'Counting outcomes', [
@@ -444,7 +444,7 @@ export const MORE = {
       ], [
         ['n', 'Score = 50 + 4 × hours studied. What score is predicted for 6 hours?', 74, '50 + 24 = 74.'],
         ['n', 'That student actually scored 70. What is the residual?', -4, '70 − 74 = −4.'],
-        ['m', 'The data covered 0 to 10 hours. Why distrust the prediction for 40 hours?', ['It is far outside the data', 'The slope is too small', '40 is even', 'Lines cannot go up'], 'It predicts a score of 210, which makes no sense for a test out of 100.'],
+        ['m', 'The data covered 0 to 10 hours. Why distrust the prediction for 40 hours?', ['It is far outside the data', 'The slope is not a whole number', 'A line can only predict values of x once', 'The residuals must add up to 40'], 'It predicts a score of 210, which makes no sense for a test out of 100.'],
       ]),
       l('stat-h5', 'Expected value', [
         'Expected value is the long-run average: multiply each outcome by its probability and add them up.',
@@ -462,14 +462,14 @@ export const MORE = {
       ], [
         ['n', 'σ = 20 and n = 100. What is the standard error of the mean?', 2, '20 / 10 = 2.'],
         ['n', 'To cut the standard error to one third, by what factor must n grow?', 9, 'The error falls with √n, so 3² = 9.'],
-        ['m', 'What does the central limit theorem say becomes normal?', ['The distribution of the sample mean', 'The population', 'Every single observation', 'The sample variance only'], 'The raw data keep whatever shape they had.'],
+        ['m', 'What does the central limit theorem say becomes normal?', ['The distribution of the sample mean', 'The population, once n is large enough', 'Each single observation in the sample', 'The histogram of the raw data'], 'The raw data keep whatever shape they had.'],
       ]),
       l('stat-c4', 'Confidence intervals', [
         'A 95% interval for a mean is roughly x̄ ± 1.96 × SE. The method captures the true value in about 95% of repeated samples.',
         'Higher confidence means a wider interval. A larger sample means a narrower one.',
       ], [
         ['n', 'x̄ = 50 and SE = 2. Using a multiplier of 2, what is the upper limit of the interval?', 54, '50 + 2 × 2 = 54.'],
-        ['m', 'What does "95% confidence" describe?', ['How often the method captures the true value', 'The share of data inside the interval', 'The chance the sample mean is right', 'The size of the effect'], 'It is a property of the procedure over many samples.'],
+        ['m', 'What does "95% confidence" describe?', ['How often the method captures the true value', 'The share of the data that lies inside the interval', 'The chance that the sample mean is correct', 'The chance that the next value lies inside it'], 'It is a property of the procedure over many samples.'],
         ['m', 'A 95% interval for a difference in means is (−1, 4). What about a two-sided test at α = 0.05?', ['Not significant', 'Significant', 'It proves there is no difference', 'It cannot be said'], 'Zero lies inside the interval, so it remains plausible.'],
       ]),
       l('stat-c5', 'Common distributions', [
