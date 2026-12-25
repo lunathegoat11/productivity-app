@@ -163,6 +163,7 @@ kbd { display: inline-block; min-width: 24px; padding: 1px 6px; text-align: cent
 #comment { margin-top: 24px; }
 
 /* First visit */
+.wordmark { margin-bottom: 28px; font-size: 1.2rem; font-weight: 600; letter-spacing: -.03em; }
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 24px 0 32px; }
 .gallery .drawing { width: 100%; }
 

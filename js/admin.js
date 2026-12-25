@@ -41,7 +41,7 @@ const fail = (e) => (token ? alert(e.message) : login(e.message));
 const load = async () => draw(await api('GET', '/reports'));
 
 function draw({ reports, banned }) {
-  document.title = reports.length ? `(${reports.length}) Learn admin` : 'Learn admin';
+  document.title = reports.length ? `(${reports.length}) Kosha Learn admin` : 'Kosha Learn admin';
   app.innerHTML = `<div class="top"><h1 class="grow">Reports</h1><button class="link" id="refresh">Refresh</button><button class="link" id="out">Sign out</button></div>
     ${reports.map((r) => `<article class="comment">
       <b>${esc(r.name)}</b> <span class="soft">in ${esc(r.group_name)}, ${new Date(r.created).toLocaleString()}</span>

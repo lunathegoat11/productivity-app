@@ -1,6 +1,6 @@
 {
-  "name": "Learn",
-  "short_name": "Learn",
+  "name": "Kosha Learn",
+  "short_name": "Kosha Learn",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",

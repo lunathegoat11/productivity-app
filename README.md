@@ -1,4 +1,4 @@
-# Learn
+# Kosha Learn
 
 Short, game-like lessons in AI, coding, science, biology, physics and statistics, for students aged 13 and over, from middle school to college.
 

@@ -49,7 +49,7 @@ function show(html, { color, tab = null, layout = 'narrow' } = {}) {
 }
 
 function drawNav(tab) {
-  nav.innerHTML = `<b class="brand">Learn</b>
+  nav.innerHTML = `<b class="brand">Kosha Learn</b>
     ${TABS.map(([id, name, i = id]) => `<button id="${id}" class="tab" ${id === tab ? 'aria-current="page"' : ''}>${icon(i)}<span>${name}</span></button>`).join('')}
     <div class="standing"><p>${icon('flame')} ${E.currentStreak(state)} day streak</p><p>Level ${E.level(state.xp)}<span>${state.xp % E.XP_PER_LEVEL} of ${E.XP_PER_LEVEL} XP</span></p>${meter(state.xp % E.XP_PER_LEVEL, E.XP_PER_LEVEL, 'Progress to the next level')}</div>`;
   nav.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => go(b.id === 'today' ? '' : b.id)));
@@ -127,7 +127,7 @@ function isBlocked() {
 }
 
 function welcome() {
-  show(`<div class="intro"><h1>Learn something in three minutes</h1>
+  show(`<div class="intro"><p class="wordmark">Kosha Learn</p><h1>Learn something in three minutes</h1>
       <p class="soft">AI, coding, science, biology, physics and statistics, in short lessons that start at your level.</p>
       <div class="gallery">${SUBJECTS.map((s) => `<span style="--c:var(--${s.id});--tint:var(--${s.id}-tint)">${drawing(s.id)}</span>`).join('')}</div></div>
     <form id="form"></form>`, { layout: 'split' });
