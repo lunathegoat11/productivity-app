@@ -29,20 +29,19 @@ async function readJson(req) {
   throw new Refusal(400, 'Bad request.');
 }
 
-// trustProxy: read the visitor's address from X-Forwarded-For. Only safe behind a host that sets it.
-export function createApp(db, { trustProxy = false, now } = {}) {
+// ipHeader: the header holding the visitor's address. Only safe behind a host that always sets it.
+export function createApp(db, { ipHeader, now } = {}) {
   const api = createApi(db, { now });
   return createServer(async (req, res) => {
     const send = (status, type, body) => res.writeHead(status, { ...HEADERS, 'Content-Type': type, 'Cache-Control': type === 'application/json' ? 'no-store' : 'no-cache' }).end(body);
     try {
       const url = new URL(req.url, 'http://localhost');
       if (url.pathname.startsWith('/api/')) {
-        const forwarded = trustProxy && req.headers['x-forwarded-for']?.split(',').at(-1).trim();
         const out = api({
           method: req.method, path: url.pathname.slice(4), query: url.searchParams,
           body: req.method === 'POST' ? await readJson(req) : {},
           token: req.headers.authorization?.replace(/^Bearer /, ''),
-          ip: forwarded || req.socket.remoteAddress,
+          ip: (ipHeader && req.headers[ipHeader.toLowerCase()]) || req.socket.remoteAddress,
         });
         return send(200, 'application/json', JSON.stringify(out));
       }
@@ -62,5 +61,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const path = process.env.DB_PATH || `${ROOT}data/learn.db`;
   mkdirSync(dirname(path), { recursive: true });
   const port = Number(process.env.PORT) || 8080;
-  createApp(openDb(path), { trustProxy: process.env.TRUST_PROXY === '1' }).listen(port, () => console.log(`http://localhost:${port}`));
+  createApp(openDb(path), { ipHeader: process.env.IP_HEADER }).listen(port, () => console.log(`http://localhost:${port}`));
 }

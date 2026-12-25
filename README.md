@@ -30,7 +30,7 @@ npm start
 
 Then open http://localhost:8080. Run the tests with `npm test`.
 
-Settings are environment variables: `PORT`, `DB_PATH` (default `data/learn.db`; put it on a persistent disk), and `TRUST_PROXY=1` when hosted behind a proxy that sets `X-Forwarded-For`. Run one server process per database.
+Settings are environment variables: `PORT`, `DB_PATH` (default `data/learn.db`; put it on a persistent disk), and `IP_HEADER` when hosted behind a proxy, naming the header it puts the visitor's address in (`X-Real-IP` on Railway). Run one server process per database.
 
 ## Layout
 
