@@ -33,6 +33,6 @@ Settings are environment variables: `PORT`, `DB_PATH` (default `data/learn.db`; 
 - `js/content.js`: lessons and majors. Add lessons here; the format is described at the top.
 - `js/engine.js`: progress, XP, streaks and lesson order, with no DOM code.
 - `js/app.js`: screens. `js/community.js`: community screens. `admin.html` and `js/admin.js`: report review.
-- `js/challenge.js`: picks and grades the weekly questions, in the browser and on the server. Changing lesson content mid-week can change that week's questions.
+- `js/challenge.js`: picks and grades the weekly questions. The server saves each week's pick, so adding lessons is safe at any time. Do not delete or renumber questions.
 - `server/`: web server, API, text filter and moderation tool.
 - `sw.js`: offline cache. Add new files to its list.

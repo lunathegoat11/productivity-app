@@ -20,6 +20,8 @@ export function openDb(path) {
       user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       tier TEXT NOT NULL, week TEXT NOT NULL, answers TEXT NOT NULL, score INTEGER NOT NULL,
       PRIMARY KEY (user_id, tier, week));
+    CREATE TABLE IF NOT EXISTS challenges (
+      tier TEXT NOT NULL, week TEXT NOT NULL, questions TEXT NOT NULL, PRIMARY KEY (tier, week));
     CREATE TABLE IF NOT EXISTS comments (
       id INTEGER PRIMARY KEY, group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
       user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,

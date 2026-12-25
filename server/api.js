@@ -48,6 +48,16 @@ export function createApi(db, { now = Date.now, adminPassword } = {}) {
     }
   }
 
+  // Saved the first time a week is seen, so adding lessons cannot change a challenge in progress.
+  function keysFor(tier, week) {
+    const saved = get('SELECT questions FROM challenges WHERE tier = ? AND week = ?', tier, week);
+    if (saved) return JSON.parse(saved.questions);
+    const keys = challengeKeys(tier, week);
+    run('INSERT INTO challenges VALUES (?, ?, ?)', tier, week, JSON.stringify(keys));
+    return keys;
+  }
+  for (const tier of TIERS) keysFor(tier, weekId(now()));
+
   // Not being a member and not existing look the same from outside.
   const groupFor = (user, id) =>
     get('SELECT g.* FROM groups g JOIN members m ON m.group_id = g.id WHERE g.id = ? AND m.user_id = ?', Number(id) || 0, user.id)
@@ -65,7 +75,7 @@ export function createApi(db, { now = Date.now, adminPassword } = {}) {
     const g = groupFor(user, id);
     const week = weekId(now());
     const mine = attemptFor(user, g, week);
-    const keys = challengeKeys(g.tier, week);
+    const keys = keysFor(g.tier, week);
     const answers = mine && JSON.parse(mine.answers);
     return {
       id: g.id, name: g.name, code: g.code, tier: g.tier, week, isOwner: g.owner === user.id, me: user.id,
@@ -81,7 +91,7 @@ export function createApi(db, { now = Date.now, adminPassword } = {}) {
   function thread(user, groupId, question) {
     const g = groupFor(user, groupId);
     const week = weekId(now());
-    if (!challengeKeys(g.tier, week).includes(question)) refuse(404, 'That question is not in this week\'s challenge.');
+    if (!keysFor(g.tier, week).includes(question)) refuse(404, 'That question is not in this week\'s challenge.');
     if (!attemptFor(user, g, week)) refuse(403, 'Play the challenge first.');
     return { g, week };
   }
@@ -164,7 +174,7 @@ export function createApi(db, { now = Date.now, adminPassword } = {}) {
       if (attemptFor(user, g, week)) refuse(409, 'You already played this week.');
       if (!Array.isArray(body.answers) || body.answers.length !== CHALLENGE_SIZE) refuse(400, 'Answer every question.');
       const answers = body.answers.map((a) => String(a).slice(0, 200));
-      const score = grade(challengeKeys(g.tier, week), answers).filter(Boolean).length;
+      const score = grade(keysFor(g.tier, week), answers).filter(Boolean).length;
       run('INSERT INTO attempts VALUES (?, ?, ?, ?, ?)', user.id, g.tier, week, JSON.stringify(answers), score);
       return showGroup(user, id);
     },

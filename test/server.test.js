@@ -160,3 +160,12 @@ test('admin is off without a long enough password', async (t) => {
     assert.equal((await call('', 'POST', '/admin/login', { password: adminPassword ?? '' })).status, 503);
   }
 });
+
+test('a saved challenge does not change when lessons are added', async (t) => {
+  const { db, join } = await setup(t);
+  const saved = challengeKeys('high', '2001-01-01'); // stands in for a pick from older content
+  db.prepare("UPDATE challenges SET questions = ? WHERE tier = 'high'").run(JSON.stringify(saved));
+  const ann = await join('Ann');
+  const { id } = await ann('POST', '/groups', { name: 'Owls', tier: 'high' });
+  assert.deepEqual((await ann('GET', `/groups/${id}`)).questions, saved);
+});
