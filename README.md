@@ -4,6 +4,8 @@ Short, game-like lessons in AI, coding, science, biology, physics and statistics
 
 Learners give their age, school year and (in college) major. That sets the starting difficulty and the order of subjects. Lessons earn XP and stars, a daily streak counts days with at least one lesson, and missed questions come back before the lesson ends. The large button on the home screen reopens the lesson in progress, or the next one in the current subject.
 
+Learners aged 13 and over earn 5 break minutes per lesson. Settings has a clearly labelled break screen that opens TikTok or Instagram in their own app or tab, with a timer and a large button back to the lesson. Age is self-reported.
+
 It is a static web app with no dependencies or build step. It can be installed to a phone's home screen and works offline. All data stays in the browser's local storage.
 
 ## Run

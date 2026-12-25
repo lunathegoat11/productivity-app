@@ -173,6 +173,7 @@ function finish() {
     <h1>${r.leveledUp ? `You reached level ${E.level(state.xp)}` : 'Lesson complete'}</h1>
     <p class="xp">+${r.earned} XP</p>
     <p class="soft">${state.streak} day streak</p>
+    ${E.canBreak(state) ? `<p class="soft">+${E.BREAK_PER_LESSON} break minutes</p>` : ''}
     <div class="actions">${id ? `<button class="primary" id="more">Next: ${esc(E.getLesson(id).title)}</button>` : ''}
     <button class="link" id="home">Back to home</button></div></div>`, sid);
   on('#more', () => play(id));
@@ -182,15 +183,56 @@ function finish() {
 function settings() {
   show(`<div class="top"><button class="iconbtn" id="back" aria-label="Back">←</button></div>
     <h1>Settings</h1><form id="form"></form>
+    ${E.canBreak(state) ? `<h2>Breaks</h2>
+    <p class="soft">Opens TikTok or Instagram for a few minutes you earned by finishing lessons.</p>
+    <button class="lesson" id="break"><span>Take a TikTok or Instagram break</span><span class="soft">${state.breakBank} min</span></button>` : ''}
     <h2>Your data</h2>
     <p class="soft">Your age, school and progress are stored only on this device. Nothing is sent anywhere.</p>
     <button class="link danger" id="reset">Erase everything and start over</button>`);
   profileForm(state.profile, (profile) => { save({ ...state, profile }); home(); });
   on('#back', home);
+  on('#break', breakScreen);
   on('#reset', () => {
     if (confirm('Erase your profile and all progress on this device?')) { save(E.newState()); welcome(); }
   });
 }
 
-state.profile ? home() : welcome();
+let ticker;
+function breakScreen() {
+  clearInterval(ticker);
+  const running = Boolean(state.breakEnds);
+  const minutes = Math.min(state.breakBank, E.BREAK_MAX);
+  show(`${running ? '' : '<div class="top"><button class="iconbtn" id="back" aria-label="Back">←</button></div>'}
+    <h1>Social media break</h1>
+    <p class="soft">This opens TikTok or Instagram, outside this app. They are separate services with their own rules and content, and both require you to be at least ${E.BREAK_MIN_AGE}. You sign in with them directly, so this app never sees your account. The timer here cannot close them for you.</p>
+    ${running
+      ? `<p class="clock" id="clock" role="timer"></p>
+        <div class="subjects" id="links">
+          <a class="subject" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"><b>Open TikTok</b></a>
+          <a class="subject" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><b>Open Instagram</b></a>
+        </div>
+        <button class="continue" id="return"><span class="go">Back to my lesson</span></button>`
+      : `<p>You have <b>${state.breakBank} minutes</b> saved. Each lesson earns ${E.BREAK_PER_LESSON}, and a break lasts up to ${E.BREAK_MAX}.</p>
+        <button class="primary" id="start" ${minutes ? '' : 'disabled'}>${minutes ? `Start a ${minutes} minute break` : 'Finish a lesson to earn a break'}</button>`}`);
+  on('#back', settings);
+  on('#start', () => { save(E.startBreak(state)); breakScreen(); });
+  on('#return', () => {
+    clearInterval(ticker);
+    save(E.endBreak(state));
+    const id = E.nextLesson(state);
+    id ? play(id) : home();
+  });
+  if (!running) return;
+  const tick = () => {
+    const s = Math.ceil(E.breakLeft(state) / 1000);
+    $('#clock').textContent = s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : "Time's up";
+    if (!s) { clearInterval(ticker); $('#links').hidden = true; }
+  };
+  ticker = setInterval(tick, 1000);
+  tick();
+}
+
+if (!state.profile) welcome();
+else if (state.breakEnds) breakScreen();
+else home();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
