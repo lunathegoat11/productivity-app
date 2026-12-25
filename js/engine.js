@@ -16,6 +16,7 @@ export const lessonCount = () => LESSONS.size;
 
 export const newState = () => ({
   v: 1, profile: null, subject: null, done: {}, xp: 0, streak: 0, lastDay: null, today: 0, session: null,
+  review: {}, met: {}, tried: {}, feedDay: null, feedCount: 0,
 });
 
 // school is '6'..'12' or 'college'
@@ -97,20 +98,49 @@ export function advance(state, correct = true) {
 
 export const sessionFinished = (state) => state.session.pos >= state.session.steps.length;
 
+// Marks today as a day of learning, for the streak.
+const active = (state, now) => ({
+  streak: state.lastDay === today(now) ? state.streak : currentStreak(state, now) + 1,
+  today: doneToday(state, now),
+  lastDay: today(now),
+});
+
 export function finishSession(state, now = new Date()) {
   const { id, missed } = state.session;
   const stars = missed.length === 0 ? 3 : missed.length === 1 ? 2 : 1;
   const before = state.done[id] || 0;
   const earned = before ? 5 : 20 + (stars - 1) * 5; // replays earn a little
-  const t = today(now);
   const next = {
     ...state,
     session: null,
     xp: state.xp + earned,
     done: { ...state.done, [id]: Math.max(before, stars) },
-    streak: state.lastDay === t ? state.streak : currentStreak(state, now) + 1,
+    ...active(state, now),
     today: doneToday(state, now) + 1,
-    lastDay: t,
   };
   return { state: next, stars, earned, leveledUp: level(next.xp) > level(state.xp) };
 }
+
+// Spaced review. Each right answer on a due question pushes it further away.
+const REVIEW_DAYS = [1, 3, 7, 21, 60];
+export const FEED_FOR_STREAK = 8; // answers in the feed that count as a day of learning
+export const dayNumber = (d) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+
+const counts = (state, key, now) => !state.review[key] || state.review[key].due <= dayNumber(now);
+
+export function record(state, key, correct, now = new Date()) {
+  if (correct && !counts(state, key, now)) return state; // too soon to prove anything
+  const box = correct ? Math.min((state.review[key]?.box ?? 0) + 1, REVIEW_DAYS.length - 1) : 0;
+  return { ...state, review: { ...state.review, [key]: { box, due: dayNumber(now) + REVIEW_DAYS[box] } } };
+}
+
+export function feedAnswer(state, key, correct, now = new Date()) {
+  const xp = correct && counts(state, key, now) ? 2 : 0;
+  const feedCount = (state.feedDay === today(now) ? state.feedCount : 0) + 1;
+  const next = { ...record(state, key, correct, now), xp: state.xp + xp, feedDay: today(now), feedCount };
+  return feedCount >= FEED_FOR_STREAK ? { ...next, ...active(state, now) } : next;
+}
+
+export const meet = (state, id) => ({ ...state, met: { ...state.met, [id]: 1 } });
+export const exploreDone = (state, id) =>
+  state.tried[id] ? state : { ...state, tried: { ...state.tried, [id]: 1 }, xp: state.xp + 3 };

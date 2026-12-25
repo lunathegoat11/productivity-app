@@ -1,6 +1,6 @@
 // Network first, so updates show up at once; cached copy when offline.
-const CACHE = 'learn-v3';
-const FILES = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/engine.js', 'js/content.js', 'js/content-2.js', 'js/challenge.js', 'js/community.js', 'icon.svg', 'manifest.webmanifest'];
+const CACHE = 'learn-v4';
+const FILES = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/engine.js', 'js/content.js', 'js/content-2.js', 'js/challenge.js', 'js/community.js', 'js/feed.js', 'js/feed-view.js', 'js/explore.js', 'icon.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))));
 self.addEventListener('activate', (e) =>

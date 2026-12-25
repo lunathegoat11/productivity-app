@@ -1,0 +1,43 @@
+// Hands-on cards for the feed: move sliders, watch the result, reach a goal.
+// sliders: [name, min, max, step, start, unit]. calc gets the slider values in order.
+// done(result, values) says whether the goal is reached.
+const near = (target) => (x) => Math.abs(x - target) < 1e-9;
+
+export const EXPLORES = [
+  { id: 'x-ai-m', subject: 'ai', tier: 'middle', text: 'A model labels 50 photos. Its accuracy is the share it gets right.', goal: 'Make the accuracy 80%.',
+    sliders: [['Correct labels', 0, 50, 1, 10, '']], label: 'Accuracy', unit: '%', calc: (c) => (c / 50) * 100, done: near(80) },
+  { id: 'x-ai-h', subject: 'ai', tier: 'high', text: 'A neuron gets the input 3. It outputs 3 × weight + bias.', goal: 'Make the output 10.',
+    sliders: [['Weight', 0, 5, 1, 1, ''], ['Bias', -5, 5, 1, 0, '']], label: 'Output', unit: '', calc: (w, b) => 3 * w + b, done: near(10) },
+  { id: 'x-ai-c', subject: 'ai', tier: 'college', text: 'Gradient descent on w², starting at w = 3. One step gives 3 − rate × 6.', goal: 'Land exactly on the minimum, w = 0.',
+    sliders: [['Learning rate', 0, 1, 0.05, 0.1, '']], label: 'New w', unit: '', calc: (r) => 3 - 6 * r, done: near(0) },
+  { id: 'x-code-m', subject: 'coding', tier: 'middle', text: 'A loop starts with `score = 0` and adds the same points on every pass.', goal: 'Finish with a score of 24.',
+    sliders: [['Passes', 1, 10, 1, 2, ''], ['Points each', 1, 10, 1, 5, '']], label: 'Score', unit: '', calc: (n, p) => n * p, done: near(24) },
+  { id: 'x-code-h', subject: 'coding', tier: 'high', text: '`29 % n` is what is left after dividing 29 by n.', goal: 'Find an n that leaves 4.',
+    sliders: [['n', 2, 12, 1, 2, '']], label: '29 % n', unit: '', calc: (n) => 29 % n, done: near(4) },
+  { id: 'x-code-c', subject: 'coding', tier: 'college', text: 'One program takes n steps and another takes n² steps on the same list.', goal: 'Find the size where the second takes 100 times as many steps.',
+    sliders: [['List size n', 10, 200, 10, 10, '']], label: 'Times as many', unit: '', calc: (n) => (n * n) / n, done: near(100) },
+  { id: 'x-sci-m', subject: 'science', tier: 'middle', text: 'Density is mass ÷ volume. A solid block floats in water if its density is below 1.', goal: 'Make the block float.',
+    sliders: [['Mass', 10, 100, 10, 80, 'g'], ['Volume', 10, 100, 10, 40, 'cm³']], label: 'Density', unit: 'g/cm³', calc: (m, v) => m / v, done: (d) => d < 1 },
+  { id: 'x-sci-h', subject: 'science', tier: 'high', text: 'Protons decide the element. Protons + neutrons give the mass number. Carbon has 6 protons.', goal: 'Build carbon-14.',
+    sliders: [['Protons', 1, 12, 1, 3, ''], ['Neutrons', 0, 14, 1, 4, '']], label: 'Mass number', unit: '', calc: (p, n) => p + n, done: (m, [p]) => m === 14 && p === 6 },
+  { id: 'x-sci-c', subject: 'science', tier: 'college', text: 'Each pH unit is a tenfold change in H⁺. Pure water at 25 °C has pH 7.', goal: 'Reach 1,000 times the H⁺ of pure water.',
+    sliders: [['pH', 1, 7, 1, 7, '']], label: 'H⁺ against water', unit: 'times', calc: (p) => 10 ** (7 - p), done: near(1000) },
+  { id: 'x-bio-m', subject: 'bio', tier: 'middle', text: 'About 10% of energy passes up each step: grass → rabbits → foxes.', goal: 'Get 200 units of energy to the foxes.',
+    sliders: [['Energy in the grass', 1000, 50000, 1000, 5000, 'units']], label: 'Reaches the foxes', unit: 'units', calc: (e) => e / 100, done: near(200) },
+  { id: 'x-bio-h', subject: 'bio', tier: 'high', text: 'One cell divides by mitosis, then every new cell divides again.', goal: 'Reach 64 cells.',
+    sliders: [['Rounds of division', 0, 10, 1, 1, '']], label: 'Cells', unit: '', calc: (n) => 2 ** n, done: near(64) },
+  { id: 'x-bio-c', subject: 'bio', tier: 'college', text: 'An enzyme with Vmax = 100 and Km = 2 follows v = 100[S] / (2 + [S]).', goal: 'Reach 90% of Vmax. Notice how much substrate it takes.',
+    sliders: [['Substrate [S]', 0, 40, 1, 2, '']], label: 'Rate v', unit: '', calc: (s) => (100 * s) / (2 + s), done: near(90) },
+  { id: 'x-phy-m', subject: 'physics', tier: 'middle', text: 'Average speed is distance ÷ time.', goal: 'Make the bike average 25 km/h.',
+    sliders: [['Distance', 10, 200, 10, 20, 'km'], ['Time', 1, 8, 1, 4, 'h']], label: 'Speed', unit: 'km/h', calc: (d, t) => d / t, done: near(25) },
+  { id: 'x-phy-h', subject: 'physics', tier: 'high', text: 'Kinetic energy is ½mv². Try doubling the mass, then doubling the speed.', goal: 'Reach exactly 100 J.',
+    sliders: [['Mass', 1, 10, 1, 2, 'kg'], ['Speed', 0, 10, 1, 3, 'm/s']], label: 'Kinetic energy', unit: 'J', calc: (m, v) => 0.5 * m * v * v, done: near(100) },
+  { id: 'x-phy-c', subject: 'physics', tier: 'college', text: 'A mass on a spring oscillates at ω = √(k/m).', goal: 'Set ω to 10 rad/s.',
+    sliders: [['Spring constant k', 100, 1000, 100, 200, 'N/m'], ['Mass m', 1, 10, 1, 8, 'kg']], label: 'ω', unit: 'rad/s', calc: (k, m) => Math.sqrt(k / m), done: near(10) },
+  { id: 'x-stat-m', subject: 'stats', tier: 'middle', text: 'Three scores are 4, 6 and one you choose. The mean is the total ÷ 3.', goal: 'Pull the mean up to 10.',
+    sliders: [['Third score', 0, 30, 1, 5, '']], label: 'Mean', unit: '', calc: (x) => (10 + x) / 3, done: near(10) },
+  { id: 'x-stat-h', subject: 'stats', tier: 'high', text: 'Test scores have a mean of 70. A z-score is (score − 70) ÷ SD.', goal: 'Find a score that is 3 SDs above the mean.',
+    sliders: [['Your score', 70, 100, 1, 75, ''], ['SD', 2, 10, 1, 10, '']], label: 'z-score', unit: '', calc: (x, sd) => (x - 70) / sd, done: near(3) },
+  { id: 'x-stat-c', subject: 'stats', tier: 'college', text: 'With σ = 20, the standard error of the mean is 20 / √n.', goal: 'Bring the standard error down to 2.',
+    sliders: [['Sample size n', 4, 400, 4, 16, '']], label: 'Standard error', unit: '', calc: (n) => 20 / Math.sqrt(n), done: near(2) },
+];

@@ -2,9 +2,11 @@
 
 Short, game-like lessons in AI, coding, science, biology, physics and statistics, for students aged 13 and over, from middle school to college.
 
-Learners give their age, school year and (in college) major. That sets the starting difficulty and the order of subjects. Lessons earn XP and stars, a daily streak counts days with at least one lesson, and missed questions come back before the lesson ends. The large button on the home screen reopens the lesson in progress, or the next one in the current subject.
+Learners give their age, school year and (in college) major. That sets the starting difficulty and the order of subjects. Lessons earn XP and stars, a daily streak counts days with at least one lesson or eight feed answers, and missed questions come back before the lesson ends. The large button on the home screen reopens the lesson in progress, or the next one in the current subject.
 
-Lessons work offline and keep all progress in the browser. The app has no dependencies or build step, and can be installed to a phone's home screen.
+The swipe feed mixes facts, questions, slider cards and review. Questions from lessons and the feed come back after 1, 3, 7, 21 and 60 days, and missed ones start over. It offers a stopping point every 20 cards.
+
+Lessons and the feed work offline and keep all progress in the browser. The app has no dependencies or build step, and can be installed to a phone's home screen.
 
 ## Community
 
@@ -33,6 +35,7 @@ Settings are environment variables: `PORT`, `DB_PATH` (default `data/learn.db`; 
 - `js/content.js` and `js/content-2.js`: lessons and majors. Add lessons here; the format is described at the top.
 - `js/engine.js`: progress, XP, streaks and lesson order, with no DOM code.
 - `js/app.js`: screens. `js/community.js`: community screens. `admin.html` and `js/admin.js`: report review.
+- `js/feed.js`: decides what the feed shows. `js/feed-view.js`: the feed screen. `js/explore.js`: slider cards.
 - `js/challenge.js`: picks and grades the weekly questions. The server saves each week's pick, so adding lessons is safe at any time. Do not delete or renumber questions.
 - `server/`: web server, API, text filter and moderation tool.
 - `sw.js`: offline cache. Add new files to its list.

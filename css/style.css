@@ -82,6 +82,27 @@ label input, label select, label textarea { margin-top: 6px; font-weight: 400; }
 .comment p { margin: 4px 0; overflow-wrap: anywhere; white-space: pre-line; }
 .comment .link { margin-right: 14px; font-size: .9rem; }
 .comment .link:disabled { text-decoration: none; cursor: default; }
+.swipe { display: block; width: 100%; margin-top: 12px; padding: 18px 24px; border-radius: 22px; background: #ffd15c; color: #18231f; text-align: left; }
+.swipe b { display: block; font-size: 1.6rem; line-height: 1.2; }
+.feedtop { position: fixed; z-index: 1; top: 0; left: 0; right: 0; max-width: 640px; height: calc(60px + env(safe-area-inset-top)); margin: 0 auto; padding: env(safe-area-inset-top) 16px 0; display: flex; align-items: center; gap: 12px; background: var(--bg); }
+.feedtop select { width: auto; min-height: 44px; padding: 6px 12px; }
+.xpnow { margin-left: auto; color: var(--soft); font-variant-numeric: tabular-nums; }
+.feed { position: fixed; top: calc(60px + env(safe-area-inset-top)); bottom: 0; left: 0; right: 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; }
+.feedcard { min-height: 100%; max-width: 640px; margin: 0 auto; padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: center; scroll-snap-align: start; scroll-snap-stop: always; }
+.feedcard .card { margin: 12px 0 20px; }
+.feedcard.fact .card { font-size: 1.6rem; line-height: 1.4; }
+.feedcard > :first-child { margin-top: auto; }
+.nextcard { margin-top: auto; align-self: center; }
+.tag { color: var(--soft); }
+.tag b { color: var(--c); margin-right: 6px; }
+.numform { display: grid; gap: 10px; }
+.result { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px; border: 2px solid var(--line); border-radius: 14px; }
+.result output { font-size: 1.8rem; font-weight: 800; color: var(--c); font-variant-numeric: tabular-nums; }
+.result.hit { border-color: var(--good); }
+.slider { margin: 14px 0 0; }
+.slider span { display: flex; justify-content: space-between; font-weight: 400; }
+.slider input { padding: 0; min-height: 44px; border: 0; background: none; accent-color: var(--c); }
+.reached { min-height: 1.5em; margin: 8px 0; color: var(--good); font-weight: 700; }
 .done { padding-top: 12vh; text-align: center; }
 .done .stars { font-size: 3.5rem; color: var(--stats); }
 .done .xp { font-size: 1.4rem; font-weight: 700; }

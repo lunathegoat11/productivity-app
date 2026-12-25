@@ -1,6 +1,7 @@
 import { SUBJECTS, TIERS, TIER_NAMES, MAJORS } from './content.js';
 import * as E from './engine.js';
 import { createCommunity, deleteAccount, hasAccount } from './community.js';
+import { createFeedView } from './feed-view.js';
 
 const KEY = 'learn-state';
 const app = document.getElementById('app');
@@ -90,6 +91,7 @@ function home() {
     ${lesson
       ? `<button class="continue"><span class="go">${verb}</span><span class="what">${esc(subjectOf(lesson.subject).name)}: ${esc(lesson.title)}</span></button>`
       : '<h1>You finished every lesson</h1><p class="soft">Replay any of them below to earn three stars.</p>'}
+    <button class="swipe" id="feed"><b>Swipe</b><span>Quick facts, questions and things to try</span></button>
     <p class="goal">${n >= E.DAILY_GOAL ? "Today's goal is done." : `${n} of ${E.DAILY_GOAL} lessons done today`}</p>
     <button class="lesson" id="community"><span><b>Community</b><br><span class="soft">Weekly challenge with your group</span></span><span aria-hidden="true">→</span></button>
     <h2>Subjects</h2>
@@ -102,6 +104,7 @@ function home() {
   on('.subject', (el) => subject(el.dataset.id));
   on('#settings', settings);
   on('#community', community);
+  on('#feed', () => openFeed());
 }
 
 function subject(sid) {
@@ -180,7 +183,8 @@ function question(q) {
       else if (el.getAttribute('aria-pressed') === 'true') el.classList.add('wrong');
     });
     $('#feedback').innerHTML = `<div class="feedback ${result ? 'ok' : 'no'}"><b>${result ? 'Correct' : `The answer is ${esc(right)}`}</b>${rich(q[3])}${result ? '' : ' You will see this one again.'}</div>`;
-    save(E.advance(state, result)); // saved now, so leaving cannot undo a miss
+    const { id, steps, pos } = state.session;
+    save(E.advance(E.record(state, `${id}:${steps[pos].slice(1)}`, result), result)); // saved now, so leaving cannot undo a miss
     next.textContent = 'Next';
     next.focus();
   });
@@ -222,6 +226,7 @@ function settings() {
   });
 }
 
+const openFeed = createFeedView({ show, $, esc, rich, getState: () => state, save, home });
 const community = createCommunity({ show, on, $, esc, rich, answerInput, profile: () => state.profile, home });
 
 if (isBlocked() || (state.profile && !E.oldEnough(state.profile.age))) tooYoung();
